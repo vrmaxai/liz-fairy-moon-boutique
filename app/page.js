@@ -55,8 +55,8 @@ const CLIENT_CONFIG = {
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Liz+Fairy+Moon+Boutique+Sultan+Bathery+Wayanad&destination_place_id=ChIJpdFwCqQIpjsR6ZPtkR64FpQ",
   // 8 Quick Actions (Kisi bhi link ko khali "" rakhne par uska button apne aap hide ho jayega)
-  instagramUrl: "",
-  facebookUrl: "",
+  instagramUrl: "https://www.instagram.com/liz_fairy_moon?bqrl=MTRtam54Znd3amp2bg==",
+  facebookUrl: "https://www.facebook.com/share/1CgsM3u8rH/",
   websiteUrl: "",
   googlePageUrl:
     "https://www.google.com/maps/place/?q=place_id:ChIJpdFwCqQIpjsR6ZPtkR64FpQ",
