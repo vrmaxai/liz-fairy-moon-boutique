@@ -146,27 +146,147 @@ const CHIPS = {
   'Bridal Gowns & Dresses': {
     id: 'chip_bridal',
     text: 'custom bridal gowns and wedding dresses crafted with delicate lace and graceful finish',
-    must: /bridal|bride|wedding|gown|gowns|dress|dresses|lace|veil/i,
+    must: /bridal|bride|wedding gown|wedding dress|white gown|lace gown|veil/i,
+    forbid: /baptism|christening|communion|newborn|onam|kids|frock|nail art|bridal nail/i,
+    strictRule: 'Focus strictly on custom bridal gowns / wedding dresses. Do NOT mention baptism dresses, Holy Communion, newborn Onam, kids wear, or nail art.',
+    personas: [
+      'a bride from Sultan Bathery / Wayanad who got her custom white lace bridal gown stitched here, glowing, heartfelt and appreciative tone',
+      'a Malayali bride visiting Wayanad for her wedding who ordered her custom bridal dress ahead of the ceremony, relieved by the exact fit and delicate lace',
+    ],
+    buyerLines: [
+      'You got your custom white lace bridal wedding gown stitched here.',
+      'You ordered a bespoke bridal gown and veil for your wedding.',
+    ],
+    openers: [
+      'start with getting your custom bridal gown designed at Liz Fairy Moon Boutique',
+      'start with how accurately the bridal gown fitting turned out on the first trial',
+      'start with the delicate lace workmanship and graceful fall of your wedding gown',
+    ],
+    middleFlows: [
+      'mention how neatly the lace detailing, seams and inner lining were finished so the bridal gown felt both dreamy and comfortable',
+      'describe how attentively Liz and the team listened to your bridal vision and delivered the gown right before the wedding date',
+    ],
+    seoKeywords: [
+      'best bridal boutique in Sultan Bathery',
+      'custom bridal gowns in Wayanad Kerala',
+      'wedding gown designer in Sultan Bathery Kerala',
+      'Christian bridal gown boutique in Wayanad',
+      'handmade bridal dresses in Wayanad Kerala',
+    ],
   },
   'Custom Party Wear': {
     id: 'chip_party',
     text: 'bespoke party wear and special-occasion outfits tailored cleanly to personal style',
-    must: /party|occasion|engagement|reception|outfit|outfits|gown|dress|custom/i,
+    must: /party|occasion|engagement|reception|evening gown|party gown|custom gown|party dress/i,
+    forbid: /baptism|christening|communion|newborn|onam|baby|kids|frock|nail art|bridal nail/i,
+    strictRule: 'Focus strictly on custom party wear / occasion wear (engagement, reception, evening or family party outfits). Do NOT mention baptism dresses, Holy Communion, newborn Onam, baby/kids wear, or bridal nail art.',
+    personas: [
+      'a woman attending a family celebration in Wayanad who ordered a custom party wear gown, crisp and impressed by the fabric quality and neat workmanship',
+      'a shopper from Sultan Bathery who got a custom occasion wear outfit stitched for an engagement or reception, warm and happy with the tailored fit',
+    ],
+    buyerLines: [
+      'You ordered a bespoke party wear gown for a family celebration.',
+      'You got a custom occasion wear outfit stitched for an engagement / reception.',
+    ],
+    openers: [
+      'start with ordering a custom party wear outfit at Liz Fairy Moon Boutique',
+      'start with how flattering the custom party wear fitting turned out on the first trial',
+      'start with the rich fabric and neat finishing on your custom occasion wear dress',
+    ],
+    middleFlows: [
+      'mention how neatly the tailoring, seams and fabric fall were finished so the party wear outfit stood out effortlessly',
+      'describe how attentively Liz and the team guided on fabric, shade and neckline for your party wear outfit and delivered on time',
+    ],
+    seoKeywords: [
+      'party wear boutique in Cheeral Sultan Bathery',
+      'custom occasion wear in Sultan Bathery 673592',
+      'fashion designer in Sultan Bathery Wayanad',
+      'best custom stitching boutique in Wayanad',
+      'top rated fashion boutique in Sultan Bathery',
+    ],
   },
   'Baptism & Holy Communion': {
     id: 'chip_baptism_communion',
     text: 'custom Baptism dresses and Holy Communion gowns made with soft, comfortable linings',
-    must: /baptism|christening|holy communion|communion|ceremony|dress|gown|soft/i,
+    must: /baptism|christening|holy communion|communion/i,
+    forbid: /newborn onam|onam|nail art|bridal nail|party wear|bridal gown/i,
+    strictRule: 'Focus strictly on custom Baptism dresses or First Holy Communion dresses. Do NOT mention bridal gowns, party wear, Onam collections, or nail art.',
+    personas: [
+      'young parents from Wayanad who ordered a custom Baptism dress for their baby, delighted by the soft inner lining and delicate finish',
+      'a mother from Sultan Bathery who got her daughter’s First Holy Communion dress stitched here, grateful for the reliable fit and timely delivery',
+    ],
+    buyerLines: [
+      'You ordered a custom Baptism dress for your baby.',
+      'You got a First Holy Communion dress tailored for your child.',
+    ],
+    openers: [
+      'start with ordering a custom Baptism or Holy Communion dress here',
+      'start with how soft and comfortable the Baptism or Communion dress felt for your child',
+    ],
+    middleFlows: [
+      'highlight how soft and skin-friendly the inner lining felt on the Baptism or Holy Communion dress throughout the church ceremony',
+      'describe how neatly the lace detailing and measurements were handled and delivered well before the ceremony date',
+    ],
+    seoKeywords: [
+      'Baptism dresses in Sultan Bathery Wayanad',
+      'Holy Communion dresses in Wayanad Kerala',
+      'best kids milestone dresses in Wayanad Kerala',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
   },
   'Newborn Onam & Kids Wear': {
     id: 'chip_kids_onam',
     text: 'adorable newborn Onam collections and custom kids’ wear stitched with skin-friendly fabrics',
-    must: /newborn|onam|kids|kid|baby|frock|children|child|outfit|festive/i,
+    must: /newborn|onam|kids|kid|baby|frock|children|child/i,
+    forbid: /baptism|christening|communion|nail art|bridal nail|bridal gown/i,
+    strictRule: 'Focus strictly on newborn Onam collections and custom kids wear. Do NOT mention bridal gowns, Baptism, Holy Communion, or bridal nail art.',
+    personas: [
+      'young parents from Wayanad who ordered a newborn Onam outfit for their baby, delighted by the soft skin-friendly fabric and cute finish',
+      'a parent from Sultan Bathery who got custom kids festive wear stitched here, happy with the neat tailoring and comfort',
+    ],
+    buyerLines: [
+      'You ordered a newborn Onam outfit for your baby.',
+      'You got custom kids’ festive wear stitched here.',
+    ],
+    openers: [
+      'start with ordering a newborn Onam outfit or custom kids’ dress here',
+      'start with how soft and comfortable the baby / kids’ festive outfit felt',
+    ],
+    middleFlows: [
+      'highlight how soft and skin-friendly the fabric felt on your baby’s newborn Onam outfit or kids’ dress',
+      'mention the cute traditional finishing, accurate kids’ sizing and timely delivery before the festival',
+    ],
+    seoKeywords: [
+      'newborn Onam collection in Sultan Bathery',
+      'custom kids wear boutique in Wayanad',
+      'best kids milestone dresses in Wayanad Kerala',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
   },
   'Bridal Nail Art': {
     id: 'chip_nail_art',
     text: 'neat, elegant bridal nail art that pairs gracefully with wedding outfits',
-    must: /nail|nails|nail art|bridal nail|elegant|neat|finish/i,
+    must: /nail|nails|nail art|bridal nail/i,
+    forbid: /baptism|christening|communion|newborn|onam|kids|frock/i,
+    strictRule: 'Focus strictly on bridal nail art. Do NOT mention Baptism dresses, Holy Communion, newborn Onam, or kids wear.',
+    personas: [
+      'a bride from Sultan Bathery / Wayanad who booked bridal nail art for her wedding day, happy with the neat, elegant finish',
+    ],
+    buyerLines: [
+      'You booked bridal nail art for your wedding day.',
+    ],
+    openers: [
+      'start with getting your bridal nail art done at Liz Fairy Moon Boutique',
+      'start with how neat and elegant the bridal nail art looked for your wedding',
+    ],
+    middleFlows: [
+      'talk about how neatly the bridal nail art was finished and how gracefully it complemented the wedding look in close-up photos',
+    ],
+    seoKeywords: [
+      'bridal nail art in Sultan Bathery Wayanad',
+      'best bridal boutique in Sultan Bathery',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
   },
   'Perfect Custom Fit': {
     id: 'chip_fit',
@@ -194,6 +314,11 @@ const CHIPS = {
     must: /sultan bathery|bathery|wayanad|cheeral|nambikkolly|kerala|location|boutique/i,
   },
 };
+
+const SUPPORTING_TOPICS = [
+  'custom_fitting', 'fabrics_workmanship', 'designer_guidance',
+  'timely_delivery', 'location', 'legacy_2010',
+];
 
 const ALL_TOPICS = [
   'location', 'bridal_gowns', 'party_occasion_wear', 'baptism_communion',
@@ -359,11 +484,11 @@ function chooseFrom(list, key, recent, n = 8) {
 
 const SERVER_KWS = [];
 
-function chooseKeyword(recent) {
+function chooseKeyword(recent, allowedList = SEO_KEYWORDS) {
   let used = recent.map((r) => r.seo).filter(Boolean).slice(-15);
   if (!used.length) used = SERVER_KWS.slice(-15);
-  const pool = SEO_KEYWORDS.filter((k) => !used.includes(k));
-  return pick(pool.length ? pool : SEO_KEYWORDS);
+  const pool = allowedList.filter((k) => !used.includes(k));
+  return pick(pool.length ? pool : allowedList);
 }
 
 const BANNED_OPENINGS = [
@@ -569,28 +694,37 @@ function buildPrompt(body, recent) {
 
   const recentModels = recent.map((r) => r.model).filter(Boolean).slice(-6);
   const chips = chosenChips(body);
-  const hasOutfitChip = chips.some((c) =>
-    ['chip_bridal', 'chip_party', 'chip_baptism_communion', 'chip_kids_onam', 'chip_nail_art'].includes(c.id)
-  );
-  const picked = !hasOutfitChip && chance(0.58) ? pickModel(recentModels) : null;
+  const activeChip = chips[0] || null;
+  const isServiceChip = Boolean(activeChip && activeChip.strictRule);
+
+  const picked = !isServiceChip && chance(0.58) ? pickModel(recentModels) : null;
   const model = picked ? picked.name : null;
 
   const length = chooseLength(recent, 2);
-  const persona = choosePersona(recent);
+  const persona = isServiceChip
+    ? { id: `chip_${activeChip.id}`, cls: 'upper', text: pick(activeChip.personas) }
+    : choosePersona(recent);
 
-  const primaryTopic = chips.length
-    ? { id: chips[0].id, text: chips[0].text, must: chips[0].must }
+  const primaryTopic = activeChip
+    ? { id: activeChip.id, text: activeChip.text, must: activeChip.must, forbid: activeChip.forbid || null }
     : chooseTopic(recent);
   const extraChips = [];
 
   let bonusTopic = null;
   if (length.lines >= 4 && chance(0.65)) {
-    const candidate = chooseTopic([...recent, { topic: primaryTopic.id }]);
-    if (candidate.id !== primaryTopic.id) bonusTopic = candidate;
+    const bonusPool = isServiceChip ? SUPPORTING_TOPICS : ALL_TOPICS;
+    const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-12);
+    const freshPool = bonusPool.filter((t) => t !== primaryTopic.id && !recentTopics.includes(t));
+    const candidateKey = pick(freshPool.length ? freshPool : bonusPool.filter((t) => t !== primaryTopic.id));
+    if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
   }
 
-  const opener = chooseFrom(OPENERS, 'opener', recent, 9);
-  const middleFlow = chooseFrom(MIDDLE_FLOWS, 'mid', recent, 5);
+  const opener = isServiceChip
+    ? pick(activeChip.openers)
+    : chooseFrom(OPENERS, 'opener', recent, 9);
+  const middleFlow = isServiceChip
+    ? pick(activeChip.middleFlows)
+    : chooseFrom(MIDDLE_FLOWS, 'mid', recent, 5);
   const ending = chooseFrom(ENDINGS, 'ending', recent, 5);
 
   const hasSpellingSlip = chance(0.10);
@@ -599,14 +733,18 @@ function buildPrompt(body, recent) {
     : pick(WRITING_STYLES);
   const useFullStop = chance(0.80);
   const hinglishLevel = pick(HINGLISH_LEVELS);
-  const buyerLine = length.lines >= 3 && chance(0.5) ? pick(BUYER_LINES) + ' ' : '';
+  const buyerLine = isServiceChip
+    ? pick(activeChip.buyerLines) + ' '
+    : length.lines >= 3 && chance(0.5)
+      ? pick(BUYER_LINES) + ' '
+      : '';
 
   const mentionName = length.lines >= 3 && chance(0.45);
   const mentionDesigner = length.lines >= 3 && (primaryTopic.id === 'designer_guidance' ? chance(0.65) : chance(0.28));
   const designerLabel = chance(0.6) ? 'Liz' : OWNER_NAME;
   const useEmoji = chance(0.08);
 
-  const seo = chooseKeyword(recent);
+  const seo = chooseKeyword(recent, isServiceChip ? activeChip.seoKeywords : SEO_KEYWORDS);
   const kwPlacement = pick(KEYWORD_PLACEMENTS);
 
   const languageBlock =
@@ -622,7 +760,7 @@ function buildPrompt(body, recent) {
 
   const prompt = `${languageBlock}
 
-You are ${persona.text}. ${buyerLine}You visited or ordered from this ${SHOP_WORD} for ${PRODUCT_WORD} and are writing a Google Maps review.
+You are ${persona.text}. ${buyerLine}You visited or ordered from this ${SHOP_WORD} for ${isServiceChip ? activeChip.text : PRODUCT_WORD} and are writing a Google Maps review.
 Business: ${businessName} (${city}) | ${category}
 About: ${description}
 
@@ -631,6 +769,7 @@ ${examples}
 
 THIS REVIEW:
 - Main topic: ${primaryTopic.text}.
+${isServiceChip ? `- STRICT TOPIC BOUNDARY: ${activeChip.strictRule}` : ''}
 ${bonusTopic ? `- Also weave in a short natural mention of ${bonusTopic.text}.` : '- Keep it focused on the main topic.'}
 - Style: ${style}.
 - Opening: ${opener}.
@@ -720,6 +859,7 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
     if (startsBanned(review)) return { ok: false, error: 'Banned opening used.' };
     if (!languageOk(review, language, words)) return { ok: false, error: 'Wrong language style.' };
     if (!topic.must.test(review)) return { ok: false, error: 'Review missed the selected topic.' };
+    if (topic.forbid && topic.forbid.test(review)) return { ok: false, error: 'Review mentioned an unrelated service.' };
     if (extraChips.some((c) => !c.must.test(review))) return { ok: false, error: 'Review missed a selected keyword.' };
 
     const recentOpenings = recent.map((r) => r.open).filter(Boolean);
