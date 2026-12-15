@@ -10,7 +10,7 @@ export const maxDuration = 30;
 const MODEL = 'gemini-3.5-flash-lite'; // Hard-locked: sabse fast aur sasta model
 const MAX_ROUNDS = 2;                   // 1 single call; fail hone par sirf 1 retry round
 const CALL_TIMEOUT_MS = 12000;          // 12 second timeout
-const MAX_OUTPUT_TOKENS = 480;          // 2 to 8 lines ke liye exact token cap
+const MAX_OUTPUT_TOKENS = 560;          // 1 to 8 lines ke liye proper token cap (8-line review cut na ho)
 const HISTORY_SIZE = 120;               // Server memory: pichhle 120 reviews track honge
 const RECENT_WINDOW = 25;               // Lagatar 25-50 reviews me pattern repeat nahi hoga
 
@@ -294,115 +294,22 @@ const CHIPS = {
     must: /fit|fitting|measurement|tailor|tailoring|stitch|stitching|comfortable|perfect/i,
   },
   'Quality Fabrics & Workmanship': {
-    id: 'chip_workmanship',
-    text: 'strong workmanship, delicate lace detailing and quality fabrics that stand out',
-    must: /fabric|fabrics|workmanship|lace|stitch|stitching|finishing|finish|detail|quality/i,
-  },
-  'Timely Delivery': {
-    id: 'chip_delivery',
-    text: 'on-time delivery well before the wedding or ceremony date with zero stress',
-    must: /time|timely|on time|schedule|deliver|delivery|ready|prompt/i,
-  },
-  'Trusted Since 2010': {
-    id: 'chip_legacy',
-    text: 'trusted fashion design boutique in Sultan Bathery operating since 2010',
-    must: /2010|years|experience|legacy|trust|trusted|reputation|wayanad/i,
-  },
-  'Sultan Bathery Wayanad': {
-    id: 'chip_location',
-    text: 'charming custom boutique on Cheeral–Nambikkolly Road in Sultan Bathery, Wayanad',
-    must: /sultan bathery|bathery|wayanad|cheeral|nambikkolly|kerala|location|boutique/i,
-  },
-};
-
-const SUPPORTING_TOPICS = [
-  'custom_fitting', 'fabrics_workmanship', 'designer_guidance',
-  'timely_delivery', 'location', 'legacy_2010',
-];
-
-const ALL_TOPICS = [
-  'location', 'bridal_gowns', 'party_occasion_wear', 'baptism_communion',
-  'newborn_onam_kids', 'bridal_nail_art', 'custom_fitting',
-  'fabrics_workmanship', 'designer_guidance', 'timely_delivery',
-  'legacy_2010', 'repeat',
-];
-
-// Socio-Economic Class Matrix (Wayanad / Sultan Bathery / Kerala brides, young parents & families)
-const PERSONAS = [
-  { id: 'wayanad_bride', cls: 'upper', text: 'a bride from Sultan Bathery / Wayanad who got her custom white lace bridal gown and bridal nail art done here, glowing, heartfelt and appreciative tone' },
-  { id: 'young_parents', cls: 'upper', text: 'young parents from Wayanad who ordered a custom Baptism dress or newborn Onam outfit for their baby, delighted by the soft inner lining and cute finish' },
-  { id: 'communion_mom', cls: 'middle', text: 'a mother from Sultan Bathery who got her daughter’s First Holy Communion dress stitched here, grateful for the reliable fit and timely delivery' },
-  { id: 'local_bathery', cls: 'mass', text: 'a local customer from Cheeral / Sultan Bathery, speaks plain and natural, short sentences, a little loose grammar is fine' },
-  { id: 'party_guest', cls: 'upper', text: 'a woman attending a family wedding in Wayanad who ordered a custom party wear gown, crisp and impressed by the fabric quality and neat workmanship' },
-  { id: 'nri_malayali', cls: 'upper', text: 'a Malayali family visiting Wayanad from abroad for a wedding or Baptism who ordered custom outfits ahead of the ceremony, relieved by smooth coordination and exact fit' },
-  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense shopper, few words, says only what mattered about fitting, fabric and finishing' },
-  { id: 'loyal_client', cls: 'middle', text: 'a longtime customer who has trusted Liz Fairy Moon Boutique since its early years for every family milestone dress, warm and grounded tone' },
-];
-
-const WRITING_STYLES = [
-  'neat spelling and proper grammar',
-  'casual WhatsApp-style typing, relaxed',
-  'all small letters, casual typing, no capital letters',
-  'simple and direct everyday typing',
-];
-
-const HINGLISH_LEVELS = [
-  'mostly Hindi words, only a few English words like bridal gown, Baptism dress, party wear, fitting, fabric, boutique',
-  'half Hindi, half English words',
-  'Hindi grammar but many common English words mixed in',
-];
-
-const OPENERS = [
-  'start with the outfit you got designed here (bridal gown, party wear, Baptism dress, Holy Communion dress or newborn Onam outfit)',
-  'start with visiting Liz Fairy Moon Boutique in Sultan Bathery, Wayanad',
-  'start with how accurately the custom fitting turned out on the very first trial',
-  'start with the strong workmanship, delicate lace and quality fabrics',
-  'start with getting your bridal dress and bridal nail art coordinated for your wedding',
-  'start in the middle of a thought, casually',
-  'start with how soft and comfortable the Baptism or kids’ dress felt for your little one',
-  'start with your plain verdict in your own words',
-];
-
-// Middle-Part Story Diversity: beech ka flow har review me alag rahe
-const MIDDLE_FLOWS = [
-  'mention how neatly the lace detailing, seams and inner lining were finished so the bridal or party gown felt both graceful and comfortable',
-  'highlight how soft and skin-friendly the fabric felt on your baby’s Baptism dress, Holy Communion gown or newborn Onam outfit',
-  'describe how attentively Liz and the team listened to your design idea and delivered the exact fit right before the event date',
-  'talk about how effortlessly the bridal nail art complemented the wedding gown and floral bouquet',
-  'focus on the consistent workmanship and reliable fitting that keeps Wayanad families returning since 2010',
-];
-
-const ENDINGS = [
-  'end with a small heartfelt thanks to Liz and the boutique team',
-  'end by saying you would recommend Liz Fairy Moon Boutique to brides and families in Wayanad',
-  'end by saying you will definitely come back for future family celebrations and kids’ outfits',
-  'end with a short plain remark about getting so many compliments on the outfit',
-  'end with one line about it being a dependable fashion boutique in Sultan Bathery',
-  'just stop naturally after your last point, no wrap-up line',
-];
-
-const BUYER_LINES = [
-  'You got your custom bridal wedding gown stitched here.',
-  'You ordered a custom Baptism dress and matching newborn Onam outfit for your baby.',
-  'You got a First Holy Communion dress tailored for your child.',
-  'You ordered a bespoke party wear gown for a family celebration.',
-  'You booked bridal nail art along with your wedding outfit styling.',
-];
-
-// 2 crisp tone samples per language (input tokens bachane ke liye concise rakha hai)
+// 3 length-varied tone samples per language (short, medium, long feel ke liye)
 const EXAMPLES = {
   ENGLISH: [
+    'Loved the neat stitching and exact first-trial fit at Liz Fairy Moon Boutique.',
     'Got my custom white bridal gown stitched at Liz Fairy Moon Boutique in Sultan Bathery, the lace workmanship was neat, the fit was spot on at the first trial and it was ready ahead of the wedding.',
-    'Ordered a Baptism dress and newborn Onam outfit for our baby here, super soft fabric lining, adorable finishing and warm guidance from the team',
+    'Visited Liz Fairy Moon Boutique on Cheeral Road in Sultan Bathery for my sister’s engagement party wear outfit and was genuinely impressed from the very first consultation. Liz patiently walked us through breathable fabrics, shade combinations and neckline ideas that suited the occasion without pushing anything expensive. The stitching and finishing looked truly designer up close, the fitting needed zero last-minute fixes at the trial, and the dress was delivered well before the event date.',
   ],
   HINGLISH: [
+    'sultan bathery me custom fitting aur finishing dono ekdum neat mili.',
     'sultan bathery wayanad me custom bridal gown aur party wear dress banwaya tha, fabric quality aur fitting dono bahut achhi aayi aur time par ready mil gaya.',
-    'kids ke Baptism aur Onam outfit ke liye bahut pyara boutique hai, stitching aur finishing ekdum neat hai',
+    'cheeral road sultan bathery me Liz Fairy Moon Boutique se family function ke liye custom party wear outfit banwaya tha aur experience kaafi badhiya raha. Pehli mulaqat me hi unhone fabric aur design ke achhe options samjhaye aur measurement bilkul accurate liya. Stitching aur lace work ki safai dekh kar sabko bahut pasand aaya, trial par fitting bilkul perfect baithi aur event se pehle hi time par dress ready mil gayi.',
   ],
 };
 
 /* =====================================================================
-   ENGINE  (Locked Core Engine — Single-Keyword Selection + English & Hinglish)
+   ENGINE  (Master Length Rotation + Single-Keyword Selection + Strict Alignment)
    ===================================================================== */
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const chance = (p) => Math.random() < p;
@@ -430,23 +337,116 @@ function pickModel(recentModels) {
   return pickWeighted(flat.length ? flat : [{ name: MODEL_SERIES[0].variants[0][0], series: MODEL_SERIES[0].n, w: 1 }]);
 }
 
-/* ---- 60-20-20 Weighted Random Length System (2 to 8 Lines) ---- */
+/* ---- Master Dynamic Length System (1 to 8 Lines · Forced Tier Rotation) ----
+   Har review ek hi size ka nahi aayega:
+   - short  (1–2 lines): 10–23 words  (crisp & direct)
+   - medium (3–5 lines): 26–58 words  (balanced story)
+   - long   (6–8 lines): 62–104 words (detailed experience)
+   Consecutive reviews kabhi same bucket repeat nahi karte! */
 const LENGTHS = [
-  { w: 10, lines: 2, min: 13, max: 21, rule: 'TWO lines, about 14 to 20 words' },
-  { w: 10, lines: 3, min: 21, max: 31, rule: 'THREE lines, about 22 to 30 words' },
-  { w: 32, lines: 4, min: 30, max: 42, rule: 'FOUR lines, about 32 to 40 words' },
-  { w: 28, lines: 5, min: 40, max: 54, rule: 'FIVE lines, about 42 to 52 words' },
-  { w: 9,  lines: 6, min: 50, max: 66, rule: 'SIX lines, about 52 to 64 words' },
-  { w: 7,  lines: 7, min: 58, max: 78, rule: 'SEVEN lines, about 60 to 75 words' },
-  { w: 4,  lines: 8, min: 66, max: 90, rule: 'EIGHT lines, about 68 to 86 words' },
+  {
+    w: 11,
+    lines: 1,
+    bucket: 'short',
+    min: 9,
+    max: 15,
+    rule: 'STRICTLY ONE short line (1 crisp sentence, 10 to 15 words total). Be super brief and direct.',
+  },
+  {
+    w: 20,
+    lines: 2,
+    bucket: 'short',
+    min: 16,
+    max: 24,
+    rule: 'STRICTLY TWO short lines (1 to 2 crisp sentences, 17 to 23 words total). Keep it short and punchy.',
+  },
+  {
+    w: 15,
+    lines: 3,
+    bucket: 'medium',
+    min: 26,
+    max: 35,
+    rule: 'THREE lines (2 natural sentences, 27 to 34 words total).',
+  },
+  {
+    w: 16,
+    lines: 4,
+    bucket: 'medium',
+    min: 37,
+    max: 47,
+    rule: 'FOUR lines (3 sentences, 38 to 46 words total).',
+  },
+  {
+    w: 11,
+    lines: 5,
+    bucket: 'medium',
+    min: 49,
+    max: 60,
+    rule: 'FIVE lines (3 to 4 sentences, 50 to 59 words total).',
+  },
+  {
+    w: 12,
+    lines: 6,
+    bucket: 'long',
+    min: 62,
+    max: 74,
+    rule: 'SIX detailed lines (4 sentences, 63 to 73 words total). Share concrete details about fabric, fitting, guidance and delivery.',
+  },
+  {
+    w: 9,
+    lines: 7,
+    bucket: 'long',
+    min: 75,
+    max: 88,
+    rule: 'SEVEN detailed lines (4 to 5 sentences, 76 to 87 words total). Tell the full experience from consultation and fabric choice to trial fitting and timely delivery.',
+  },
+  {
+    w: 6,
+    lines: 8,
+    bucket: 'long',
+    min: 89,
+    max: 105,
+    rule: 'EIGHT rich lines (5 to 6 sentences, 90 to 103 words total). Write a thorough heartfelt story covering the occasion, design guidance, fabric & workmanship, fitting trial, timely delivery and compliments received.',
+  },
 ];
 
-function chooseLength(recent, minLines = 2) {
-  const lastTwo = recent.map((r) => r.lines).filter(Boolean).slice(-2);
+const SERVER_LENGTHS = [];
+
+function chooseLength(recent, minLines = 1) {
+  const history = recent.length ? recent : SERVER_LENGTHS;
+  const lastEntries = history.filter((r) => r && r.lines).slice(-3);
+  const lastLines = lastEntries.map((r) => r.lines);
+  const lastBucket = lastEntries.length
+    ? lastEntries[lastEntries.length - 1].bucket ||
+      (lastEntries[lastEntries.length - 1].lines <= 2
+        ? 'short'
+        : lastEntries[lastEntries.length - 1].lines <= 5
+          ? 'medium'
+          : 'long')
+    : null;
+  const recentBuckets = lastEntries.slice(-2).map(
+    (r) => r.bucket || (r.lines <= 2 ? 'short' : r.lines <= 5 ? 'medium' : 'long')
+  );
+
   let pool = LENGTHS.filter((x) => x.lines >= minLines);
 
-  const fresh = pool.filter((x) => !lastTwo.includes(x.lines));
-  if (fresh.length) pool = fresh;
+  // Step 1: Never repeat the same length bucket twice in a row (e.g. short -> medium -> long -> short)
+  if (lastBucket) {
+    const diffBucket = pool.filter((x) => x.bucket !== lastBucket);
+    if (diffBucket.length) pool = diffBucket;
+  }
+
+  // Step 2: If last 2 reviews covered 2 different buckets (e.g. short + medium), strongly prefer the 3rd bucket (long)
+  if (recentBuckets.length === 2 && recentBuckets[0] !== recentBuckets[1]) {
+    const thirdBucket = pool.filter((x) => !recentBuckets.includes(x.bucket));
+    if (thirdBucket.length && chance(0.82)) {
+      pool = thirdBucket;
+    }
+  }
+
+  // Step 3: Avoid repeating any exact line count from the last 3 reviews
+  const freshLines = pool.filter((x) => !lastLines.includes(x.lines));
+  if (freshLines.length) pool = freshLines;
 
   return pickWeighted(pool);
 }
@@ -666,25 +666,7 @@ function finalizeReview(text, useFullStop) {
 
 function looksCutOff(text) {
   const last = text.split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, '');
-  return DANGLING.has(last) || /[,\-]$/.test(text.trim());
-}
-
-function hindiCount(text) {
-  return text.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => HINDI_WORDS.has(w)).length;
-}
-
-function languageOk(text, language, words) {
-  const h = hindiCount(text);
-  if (language === 'HINGLISH') return h >= Math.max(2, Math.floor(words * 0.18));
-  return h <= 2;
-}
-
-function startsBanned(text) {
-  const t = text.trim().toLowerCase();
-  return BANNED_OPENINGS.some((b) => t.startsWith(b.toLowerCase()));
-}
-
-/* ------------------ Compressed Prompt Builder (English & Hinglish) ------------------ */
+/* ------------------ Compressed Prompt Builder (Length-Aware + Strict Alignment) ------------------ */
 function buildPrompt(body, recent) {
   const language = body.language === 'HINGLISH' ? 'HINGLISH' : 'ENGLISH';
   const businessName = String(body.businessName || '').slice(0, 120);
@@ -697,10 +679,13 @@ function buildPrompt(body, recent) {
   const activeChip = chips[0] || null;
   const isServiceChip = Boolean(activeChip && activeChip.strictRule);
 
-  const picked = !isServiceChip && chance(0.58) ? pickModel(recentModels) : null;
+  const length = chooseLength(recent, 1);
+  const isShort = length.bucket === 'short';
+  const isLong = length.bucket === 'long';
+
+  const picked = !isServiceChip && !isShort && chance(0.58) ? pickModel(recentModels) : null;
   const model = picked ? picked.name : null;
 
-  const length = chooseLength(recent, 2);
   const persona = isServiceChip
     ? { id: `chip_${activeChip.id}`, cls: 'upper', text: pick(activeChip.personas) }
     : choosePersona(recent);
@@ -711,12 +696,22 @@ function buildPrompt(body, recent) {
   const extraChips = [];
 
   let bonusTopic = null;
-  if (length.lines >= 4 && chance(0.65)) {
+  let secondBonusTopic = null;
+  if (length.lines >= 4 && (isLong || chance(0.65))) {
     const bonusPool = isServiceChip ? SUPPORTING_TOPICS : ALL_TOPICS;
     const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-12);
     const freshPool = bonusPool.filter((t) => t !== primaryTopic.id && !recentTopics.includes(t));
     const candidateKey = pick(freshPool.length ? freshPool : bonusPool.filter((t) => t !== primaryTopic.id));
     if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
+
+    // 6–8 line long reviews get a second supporting detail so they stay naturally rich without fluff
+    if (isLong) {
+      const secondPool = SUPPORTING_TOPICS.filter(
+        (t) => t !== primaryTopic.id && (!bonusTopic || t !== bonusTopic.id)
+      );
+      const secondKey = pick(secondPool);
+      if (secondKey && TOPICS[secondKey]) secondBonusTopic = TOPICS[secondKey];
+    }
   }
 
   const opener = isServiceChip
@@ -733,17 +728,21 @@ function buildPrompt(body, recent) {
     : pick(WRITING_STYLES);
   const useFullStop = chance(0.80);
   const hinglishLevel = pick(HINGLISH_LEVELS);
-  const buyerLine = isServiceChip
-    ? pick(activeChip.buyerLines) + ' '
-    : length.lines >= 3 && chance(0.5)
-      ? pick(BUYER_LINES) + ' '
-      : '';
+  const buyerLine = isShort
+    ? ''
+    : isServiceChip
+      ? pick(activeChip.buyerLines) + ' '
+      : length.lines >= 3 && chance(0.5)
+        ? pick(BUYER_LINES) + ' '
+        : '';
 
   const mentionName = length.lines >= 3 && chance(0.45);
-  const mentionDesigner = length.lines >= 3 && (primaryTopic.id === 'designer_guidance' ? chance(0.65) : chance(0.28));
+  const mentionDesigner = length.lines >= 4 && (primaryTopic.id === 'designer_guidance' ? chance(0.65) : chance(0.28));
   const designerLabel = chance(0.6) ? 'Liz' : OWNER_NAME;
   const useEmoji = chance(0.08);
 
+  // 1-line reviews stay super crisp; 2+ lines include the natural SEO keyword
+  const includeSeo = length.lines >= 2;
   const seo = chooseKeyword(recent, isServiceChip ? activeChip.seoKeywords : SEO_KEYWORDS);
   const kwPlacement = pick(KEYWORD_PLACEMENTS);
 
@@ -768,15 +767,16 @@ Tone samples (feel only, never copy words/structure):
 ${examples}
 
 THIS REVIEW:
+- TARGET LENGTH (CRITICAL — DO NOT IGNORE): ${length.rule} You MUST stay strictly within ${length.min} to ${length.max} words.
 - Main topic: ${primaryTopic.text}.
 ${isServiceChip ? `- STRICT TOPIC BOUNDARY: ${activeChip.strictRule}` : ''}
-${bonusTopic ? `- Also weave in a short natural mention of ${bonusTopic.text}.` : '- Keep it focused on the main topic.'}
+${bonusTopic ? `- Also weave in a natural mention of ${bonusTopic.text}.` : '- Keep it focused strictly on the main topic.'}
+${secondBonusTopic ? `- Since this is a longer review, also naturally touch on ${secondBonusTopic.text}.` : ''}
 - Style: ${style}.
 - Opening: ${opener}.
 ${length.lines >= 4 ? `- Middle flow: ${middleFlow}.` : ''}
-${length.lines >= 3 ? `- Ending: ${ending}.` : ''}
-- Length: ${length.rule}. Stay strictly inside this word count.
-- SEO KEYWORD (MANDATORY): Naturally include the phrase "${seo}" ${kwPlacement}.
+${length.lines >= 3 ? `- Ending: ${ending}.` : '- Stop immediately after the short point — no extra wrap-up sentence.'}
+${includeSeo ? `- SEO KEYWORD (MANDATORY): Naturally include the phrase "${seo}" ${kwPlacement}.` : '- Keep it ultra-brief; no need to force a long keyword phrase.'}
 ${mentionName ? `- Mention "${businessName}" once naturally.` : '- Do not repeat the full boutique name.'}
 ${model ? `- You may mention ${model}.` : ''}
 ${mentionDesigner ? `- Mention "${designerLabel}" once naturally.` : '- Do not name any person.'}
@@ -841,19 +841,22 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
     const stillOk = (t) => topic.must.test(t) && extraChips.every((c) => c.must.test(t));
 
     let words = countWords(review);
-    if (words > length.max + 5) {
-      review = trimToLimit(review, length.max + 3, stillOk);
+    if (words > length.max + 4) {
+      review = trimToLimit(review, length.max + 2, stillOk);
       words = countWords(review);
     }
 
     review = finalizeReview(review, useFullStop);
     words = countWords(review);
 
-    const maxAllowed = length.max + (strict ? 8 : 16);
-    const minAllowed = Math.floor(length.min * (strict ? 0.72 : 0.60));
+    // Strict length guardrails so 1-2 line reviews stay truly short and 6-8 line reviews stay truly detailed
+    const maxPad = length.bucket === 'short' ? (strict ? 3 : 6) : (strict ? 7 : 14);
+    const minFactor = length.bucket === 'long' ? (strict ? 0.82 : 0.72) : (strict ? 0.78 : 0.68);
+    const maxAllowed = length.max + maxPad;
+    const minAllowed = Math.max(7, Math.floor(length.min * minFactor));
 
-    if (words > maxAllowed) return { ok: false, error: 'Review too long.' };
-    if (words < minAllowed) return { ok: false, error: 'Review too short.' };
+    if (words > maxAllowed) return { ok: false, error: 'Review too long for target length.' };
+    if (words < minAllowed) return { ok: false, error: 'Review too short for target length.' };
     if (/[\u0900-\u097F]/.test(review)) return { ok: false, error: 'Devanagari used.' };
     if (AI_PHRASES.test(review)) return { ok: false, error: 'Robotic phrase used.' };
     if (startsBanned(review)) return { ok: false, error: 'Banned opening used.' };
@@ -871,6 +874,7 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
       usage,
       meta: {
         lines: length.lines,
+        bucket: length.bucket,
         voice: persona.id,
         cls: persona.cls,
         topic: topic.id,
@@ -919,6 +923,8 @@ export async function POST(request) {
         remember(result.review);
         SERVER_KWS.push(result.meta.seo);
         while (SERVER_KWS.length > SEO_KEYWORDS.length) SERVER_KWS.shift();
+        SERVER_LENGTHS.push({ lines: result.meta.lines, bucket: result.meta.bucket });
+        while (SERVER_LENGTHS.length > RECENT_WINDOW) SERVER_LENGTHS.shift();
 
         if (result.usage) {
           console.log(
