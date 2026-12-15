@@ -294,6 +294,102 @@ const CHIPS = {
     must: /fit|fitting|measurement|tailor|tailoring|stitch|stitching|comfortable|perfect/i,
   },
   'Quality Fabrics & Workmanship': {
+    id: 'chip_fabrics',
+    text: 'strong workmanship, delicate lace detailing and quality fabrics that stand out',
+    must: /fabric|fabrics|workmanship|lace|stitch|stitching|finishing|finish|handwork|quality|neat/i,
+  },
+  'Timely Delivery': {
+    id: 'chip_delivery',
+    text: 'on-time delivery well before the wedding or ceremony date with zero stress',
+    must: /time|timely|on time|schedule|deliver|delivery|ready|event|wedding|prompt/i,
+  },
+  'Trusted Since 2010': {
+    id: 'chip_legacy',
+    text: 'trusted fashion design boutique in Sultan Bathery operating since 2010',
+    must: /2010|years|experience|experienced|legacy|trust|trusted|reputation|wayanad|bathery/i,
+  },
+  'Sultan Bathery Wayanad': {
+    id: 'chip_location',
+    text: 'charming custom boutique on Cheeral-Nambikkolly Road in Sultan Bathery, Wayanad',
+    must: /sultan bathery|bathery|wayanad|cheeral|nambikkolly|kerala|keralam|location|boutique/i,
+  },
+};
+
+const ALL_TOPICS = [
+  'location', 'bridal_gowns', 'party_occasion_wear', 'baptism_communion',
+  'newborn_onam_kids', 'bridal_nail_art', 'custom_fitting',
+  'fabrics_workmanship', 'designer_guidance', 'timely_delivery',
+  'legacy_2010', 'repeat',
+];
+
+// Neutral supporting topics safe to pair with ANY service chip (never introduces another dress category)
+const SUPPORTING_TOPICS = [
+  'location', 'custom_fitting', 'fabrics_workmanship',
+  'designer_guidance', 'timely_delivery', 'legacy_2010', 'repeat',
+];
+
+// Socio-Economic Class Matrix (Sultan Bathery / Wayanad / Kerala & NRI Malayali brides & families)
+const PERSONAS = [
+  { id: 'wayanad_bride', cls: 'upper', text: 'a bride from Sultan Bathery / Wayanad who got her custom white lace bridal gown stitched here, glowing, heartfelt and appreciative tone' },
+  { id: 'young_parents', cls: 'upper', text: 'young parents from Wayanad who ordered a custom Baptism dress or newborn Onam outfit for their baby, delighted by the soft fabrics and cute finish' },
+  { id: 'communion_mom', cls: 'middle', text: 'a mother from Sultan Bathery who got her daughter’s First Holy Communion dress stitched here, grateful for the reliable fit and timely delivery' },
+  { id: 'local_bathery', cls: 'mass', text: 'a local customer from Sultan Bathery / Cheeral Wayanad, speaks plain and natural, short sentences, a little loose grammar is fine' },
+  { id: 'party_wear_client', cls: 'upper', text: 'a woman attending a family celebration in Wayanad who ordered a custom party wear gown, crisp and impressed by the fabric quality and neat workmanship' },
+  { id: 'nri_malayali', cls: 'upper', text: 'a Malayali visitor coming home to Wayanad for a wedding or church ceremony who ordered outfits ahead of the event date, relieved by the exact fit and zero stress' },
+  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense client, few words, says only what mattered about fitting, fabric and finishing' },
+  { id: 'repeat_family', cls: 'middle', text: 'a loyal customer who has been ordering custom dresses from Liz Fairy Moon Boutique for years, warm and trusting tone' },
+];
+
+const WRITING_STYLES = [
+  'neat spelling and proper grammar',
+  'casual WhatsApp-style typing, relaxed',
+  'all small letters, casual typing, no capital letters',
+  'simple and direct everyday typing',
+];
+
+const HINGLISH_LEVELS = [
+  'mostly Hindi words, only a few English words like boutique, bridal gown, custom fit, fabric, Baptism, Onam, stitching',
+  'half Hindi, half English words',
+  'Hindi grammar but many common English words mixed in',
+];
+
+const OPENERS = [
+  'start with the occasion outfit you ordered (bridal gown, party wear, Baptism dress, Holy Communion gown, newborn Onam or kids’ wear)',
+  'start with visiting Liz Fairy Moon Boutique in Sultan Bathery, Wayanad',
+  'start with how accurately the custom fitting turned out on the very first trial',
+  'start with the strong workmanship, delicate lace and quality fabrics',
+  'start with how soft and comfortable the Baptism or newborn Onam dress felt on your baby',
+  'start in the middle of a thought, casually',
+  'start with getting your outfit delivered right on time ahead of the event date',
+  'start with your plain verdict in your own words',
+];
+
+// Middle-Part Story Diversity: beech ka flow har review me alag rahe
+const MIDDLE_FLOWS = [
+  'mention how neatly the lace detailing, seams and inner lining were finished so the outfit felt both dreamy and comfortable',
+  'highlight how soft and skin-friendly the fabric felt on a Baptism dress, Holy Communion gown or newborn Onam kids’ outfit',
+  'describe how attentively Liz and the team listened to your design ideas and delivered the custom dress well before the event date',
+  'talk about the reliable measurements, clean tailoring and how bridal nail art complemented the final wedding look',
+  'focus on why families in Sultan Bathery and Wayanad have trusted this boutique since 2010 for special milestones',
+];
+
+const ENDINGS = [
+  'end with a small heartfelt thanks to Liz and the boutique team',
+  'end by saying you would recommend Liz Fairy Moon Boutique to brides and families in Wayanad',
+  'end by saying you will definitely come back for your next family occasion',
+  'end with a short plain remark about receiving so many compliments on the outfit',
+  'end with one line about it being a dependable custom boutique in Sultan Bathery',
+  'just stop naturally after your last point, no wrap-up line',
+];
+
+const BUYER_LINES = [
+  'You got your custom white lace bridal wedding gown stitched here.',
+  'You ordered a custom Baptism dress and newborn Onam outfit for your baby.',
+  'You got a First Holy Communion dress tailored for your child.',
+  'You ordered a bespoke party wear gown for a family celebration.',
+  'You booked bridal nail art along with a custom wedding outfit.',
+];
+
 // 3 length-varied tone samples per language (short, medium, long feel ke liye)
 const EXAMPLES = {
   ENGLISH: [
@@ -666,6 +762,24 @@ function finalizeReview(text, useFullStop) {
 
 function looksCutOff(text) {
   const last = text.split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, '');
+  return DANGLING.has(last) || /[,\-]$/.test(text.trim());
+}
+
+function hindiCount(text) {
+  return text.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => HINDI_WORDS.has(w)).length;
+}
+
+function languageOk(text, language, words) {
+  const h = hindiCount(text);
+  if (language === 'HINGLISH') return h >= Math.max(2, Math.floor(words * 0.18));
+  return h <= 2;
+}
+
+function startsBanned(text) {
+  const t = text.trim().toLowerCase();
+  return BANNED_OPENINGS.some((b) => t.startsWith(b.toLowerCase()));
+}
+
 /* ------------------ Compressed Prompt Builder (Length-Aware + Strict Alignment) ------------------ */
 function buildPrompt(body, recent) {
   const language = body.language === 'HINGLISH' ? 'HINGLISH' : 'ENGLISH';
