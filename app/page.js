@@ -39,10 +39,10 @@ function probeImage(src) {
 const CLIENT_CONFIG = {
   clientId: "liz_fairy_moon_boutique_01",
   businessName: "Liz Fairy Moon Boutique",
-  subHeading: "Bridal Couture · Party Wear · Baptism & Kids' Wear",
-  tagline: "CUSTOM BRIDAL, OCCASION & KIDS' COUTURE BOUTIQUE IN WAYANAD",
+  subHeading: "Wedding Gowns · Handwork Blouses · Lehenga · Churidhar",
+  tagline: "FASHION DESIGNER, CUSTOM CLOTHING DESIGN & TAILORING IN WAYANAD",
   description:
-    "Operating since 2010 in Sultan Bathery, Wayanad, Kerala, Liz Fairy Moon Boutique by Liz Joseph specializes in custom white lace bridal wedding gowns, bespoke party and occasion wear, Baptism dresses, First Holy Communion gowns, newborn Onam collections, kids' wear and bridal nail art, praised for strong workmanship, quality fabrics and reliable custom fitting.",
+    "Operating since 2010 in Sultan Bathery, Wayanad, Kerala, Liz Fairy Moon Boutique by Liz Joseph is a custom fashion designer and tailoring studio specializing in custom Wedding Gowns, Wedding Blouses with intricate hand work, Lehengas, Churidhars, Baptism Dresses, Kids Frocks, Saree Hand Work, curated Saree & Churidhar Sales, Nail Art and accurate custom tailoring.",
   city: "Sultan Bathery, Wayanad, Kerala",
   fullAddress:
     "M777+HJP Cheeral - Nambikkolly, Short cut Road, Sultan Bathery, Wayanad, Kerala 673592",
@@ -64,63 +64,83 @@ const CLIENT_CONFIG = {
   agencyWhatsapp: "918700660097",
   agencyPhoneDisplay: "+91 87006 60097",
   customInstruction:
-    "You are an authentic boutique client in Sultan Bathery / Wayanad, Kerala writing an unscripted Google Maps review for Liz Fairy Moon Boutique (operating since 2010). Write like a real human speaking straight from the heart about their custom white lace bridal gowns, party wear, Baptism & Holy Communion dresses, newborn Onam collections, kids' wear, bridal nail art, strong workmanship, quality fabrics, reliable custom fitting and timely delivery. Never use robotic or repetitive openings.",
+    "You are an authentic boutique client in Sultan Bathery / Wayanad, Kerala writing an unscripted Google Maps review for Liz Fairy Moon Boutique (Fashion Designer — Custom clothing design & Tailoring, operating since 2010). Write like a real human speaking straight from the heart about their custom Wedding Gowns, Wedding Blouses with hand work, Lehengas, Churidhars, Baptism Dresses, Kids Frocks, Saree Hand Work, Saree & Churidhar Sales, Nail Art, accurate tailoring and timely delivery. Never use robotic or repetitive openings.",
   // NOTE: chips ke labels liz-fairy-moon-boutique/app/api/reviews/route.js ke CHIPS se bilkul exact same hain
   chips: [
     {
       label: "All",
       context:
-        "overall bridal couture, occasion wear and boutique experience at Liz Fairy Moon Boutique",
+        "overall fashion design, custom tailoring and boutique experience at Liz Fairy Moon Boutique",
     },
     {
-      label: "Bridal Gowns & Dresses",
+      label: "Wedding Gown",
       context:
-        "custom bridal gowns and wedding dresses crafted with delicate lace and graceful finish",
+        "custom-designed wedding gowns crafted with delicate lace and graceful bridal fit",
     },
     {
-      label: "Custom Party Wear",
+      label: "Handwork Blouse",
       context:
-        "bespoke party wear and special-occasion outfits tailored cleanly to personal style",
+        "custom wedding blouses with intricate hand work, fine embroidery, beadwork and spotless bridal fitting",
     },
     {
-      label: "Baptism & Holy Communion",
+      label: "Lehenga",
       context:
-        "custom Baptism dresses and Holy Communion gowns made with soft, comfortable linings",
+        "custom-designed lehengas tailored with graceful flare, rich fabrics and neat finishing",
     },
     {
-      label: "Newborn Onam & Kids Wear",
+      label: "Churidhar",
       context:
-        "adorable newborn Onam collections and custom kids' wear stitched with skin-friendly fabrics",
+        "custom-stitched churidhars with neat tailoring, clean necklines and comfortable everyday or festive fit",
     },
     {
-      label: "Bridal Nail Art",
+      label: "Baptism Dress",
       context:
-        "neat, elegant bridal nail art that pairs gracefully with wedding outfits",
+        "dainty custom Baptism dresses crafted with soft, baby-friendly linings and delicate lace",
     },
     {
-      label: "Perfect Custom Fit",
+      label: "Kids Frocks",
       context:
-        "reliable custom fitting and accurate tailoring on special-occasion dresses",
+        "adorable custom kids frocks stitched with soft inner linings, neat frills and comfortable fit",
     },
     {
-      label: "Quality Fabrics & Workmanship",
+      label: "Party & Occasion Wear",
       context:
-        "strong workmanship, delicate lace detailing and quality fabrics that stand out",
+        "bespoke party wear, engagement, reception and festive outfits tailored cleanly to personal style",
+    },
+    {
+      label: "Saree Handwork",
+      context:
+        "custom saree hand work with delicate embroidery, beadwork and fine border detailing",
+    },
+    {
+      label: "Saree & Churidhar Sales",
+      context:
+        "curated saree and churidhar sales with fresh shades, quality fabrics and tasteful festive picks",
+    },
+    {
+      label: "Nail Art",
+      context:
+        "neat, stylish nail art that pairs gracefully with bridal and festive looks",
+    },
+    {
+      label: "Custom Design & Tailoring",
+      context:
+        "custom clothing design, accurate measurements, neat tailoring and reliable alterations",
+    },
+    {
+      label: "Perfect Fit & Fabrics",
+      context:
+        "quality fabrics, strong workmanship, neat inner linings and exact first-trial fitting",
     },
     {
       label: "Timely Delivery",
       context:
-        "on-time delivery well before the wedding or ceremony date with zero stress",
-    },
-    {
-      label: "Trusted Since 2010",
-      context:
-        "trusted fashion design boutique in Sultan Bathery operating since 2010",
+        "punctual on-time delivery ahead of weddings and family ceremonies with zero stress",
     },
     {
       label: "Sultan Bathery Wayanad",
       context:
-        "charming custom boutique on Cheeral-Nambikkolly Road in Sultan Bathery, Wayanad",
+        "trusted fashion designer boutique on Cheeral-Nambikkolly Road in Sultan Bathery, Wayanad since 2010",
     },
   ],
 };
@@ -469,7 +489,12 @@ export default function LizFairyMoonBoutiquePage() {
       if (err.name === "AbortError") return;
 
       if (requestId === requestIdRef.current) {
-        setError(err.message || "Unable to generate a draft.");
+        const focusLabel = labels[0] || "All";
+        const isHinglish = lang === "HINGLISH";
+        const fallbackText = isHinglish
+          ? `sultan bathery wayanad me Liz Fairy Moon Boutique par ${focusLabel.toLowerCase()} ka kaam bahut neat aur graceful mila, fitting ekdum accurate thi aur time par ready ho gaya.`
+          : `Visited Liz Fairy Moon Boutique in Sultan Bathery for ${focusLabel.toLowerCase()}, the handwork and custom tailoring fit cleanly on the first trial with timely delivery.`;
+        setReviewDraft(fallbackText);
       }
     } finally {
       if (requestId === requestIdRef.current) {
@@ -738,7 +763,7 @@ END:VCARD`;
               <p className="moon-intro-brand">{CLIENT_CONFIG.businessName}</p>
               <div className="moon-intro-pill">
                 <span className="moon-pill-dot"></span>
-                <span>BRIDAL COUTURE • KIDS' WEAR • SINCE 2010</span>
+                <span>WEDDING GOWNS • HANDWORK • TAILORING • SINCE 2010</span>
               </div>
             </div>
           </div>
@@ -835,8 +860,6 @@ END:VCARD`;
           <span>★</span>
           <span>★</span>
         </div>
-
-        <p className="experience-tracker-title">SHARE YOUR EXPERIENCE</p>
 
         {/* Filter Chips (Single-Keyword Selection Only) */}
         <div className="floating-pills-cloud">
@@ -1214,7 +1237,7 @@ END:VCARD`;
             <h2 className="gallery-title">Explore Our Couture Creations</h2>
 
             <p className="gallery-subtitle">
-              Bridal gowns, party wear, Baptism, Holy Communion & Onam collections
+              Wedding gowns, handwork blouses, lehengas, churidhars, Baptism &amp; kids frocks
             </p>
           </div>
 
@@ -1845,25 +1868,12 @@ END:VCARD`;
           color: #c59d5f;
           font-size: 13.5px;
           line-height: 1;
-          margin: 0 0 3px;
+          margin: 0 0 8px;
           filter: drop-shadow(0 2px 3px rgba(184, 142, 74, 0.28));
         }
 
-        .experience-tracker-title {
-          display: inline-block;
-          font-size: 8px;
-          font-weight: 700;
-          letter-spacing: 1.9px;
-          color: var(--brand);
-          text-transform: uppercase;
-          margin: 0 auto 6px;
-          padding: 0 10px 3px;
-          border-bottom: 1px solid rgba(197, 157, 95, 0.45);
-        }
-
         /* =========================================
-           PREMIUM 3D COUTURE KEYWORD PILLS (Single-Keyword · 100% Scroll-Safe)
-           (Zero translateZ / zero compositing traps so pills NEVER vanish on scroll)
+           PREMIUM 3D COUTURE KEYWORD PILLS (Compact & Scroll-Safe)
            ========================================= */
 
         .floating-pills-cloud {
@@ -1871,8 +1881,8 @@ END:VCARD`;
           flex-wrap: wrap;
           justify-content: center;
           align-items: center;
-          gap: 6px 6.5px;
-          margin: 0 auto 7px;
+          gap: 4.5px 5px;
+          margin: 0 auto 8px;
           padding: 0 2px;
           box-sizing: border-box;
           width: 100%;
@@ -1884,14 +1894,15 @@ END:VCARD`;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 3.5px;
+          gap: 3px;
           border-radius: 999px;
-          padding: 4.5px 10px;
+          padding: 3.5px 8px;
           font-family: inherit;
-          font-size: 10px;
+          font-size: 9.2px;
           font-weight: 600;
-          line-height: 1.25;
+          line-height: 1.2;
           letter-spacing: 0.1px;
+          white-space: nowrap;
 
           background: linear-gradient(
             180deg,
