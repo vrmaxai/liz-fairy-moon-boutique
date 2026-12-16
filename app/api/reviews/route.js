@@ -475,11 +475,6 @@ const SUPPORTING_TOPICS = [
   'location', 'custom_tailoring', 'fit_fabrics', 'timely_delivery', 'designer_guidance', 'repeat',
 ];
 
-// Neutral supporting topics safe to pair with ANY service chip (never introduces another garment category)
-const SUPPORTING_TOPICS = [
-  'location', 'custom_tailoring', 'designer_guidance', 'repeat',
-];
-
 // Socio-Economic Class Matrix (Sultan Bathery / Wayanad / Kerala & NRI Malayali brides & families)
 const PERSONAS = [
   { id: 'wayanad_bride', cls: 'upper', text: 'a bride from Sultan Bathery / Wayanad who got her custom wedding gown and handwork wedding blouse created here, glowing and heartfelt tone' },
