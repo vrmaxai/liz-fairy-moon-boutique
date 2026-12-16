@@ -16,58 +16,62 @@ const RECENT_WINDOW = 25;               // Lagatar 25-50 reviews me pattern repe
 
 /* =====================================================================
    BUSINESS PACK  (Client: Liz Fairy Moon Boutique, Sultan Bathery, Wayanad)
-   Founder / Designer: Liz Joseph | Operating Since 2010 (16+ Years Legacy)
+   Founder / Designer: Liz Joseph | Operating Since 2010
+   Google Category: Fashion Designer (Custom clothing design & Tailoring)
    Verified Address: M777+HJP Cheeral - Nambikkolly, Short cut Road,
                      Sultan Bathery, Wayanad, Kerala 673592
    Verified Phone: +91 80893 64897 | Place ID: ChIJpdFwCqQIpjsR6ZPtkR64FpQ
-   Rating: 4.9★ (43+ Reviews) | Timings: Mon–Sat 10:00 AM – 6:00 PM (Sun Closed)
-   Complete Specialties & Services Analyzed from Google Profile:
-   1. Occasion & Bridal Wear:
-      - Custom-designed white bridal gowns, lace wedding dresses & veils
-      - Engagement, reception & festive party wear tailored to perfection
-   2. Kids' & Milestone Outfits:
-      - Baptism dresses & christening gowns
-      - First Holy Communion dresses
-      - Newborn Onam collections (kasavu/traditional baby wear) & kids' frocks
-   3. Bridal Nail Art:
-      - Elegant bridal nail art & finishing touches for wedding looks
-   4. Craftsmanship, Fabric & Fitting Excellence (Since 2010):
-      - Strong workmanship, delicate lace & handwork, premium quality fabrics
-      - Reliable custom fitting on special-occasion outfits with timely delivery
+   Rating: 4.9★ | Timings: Mon–Sat 10:00 AM – 6:00 PM (Sun Closed)
+   100% Verified Services & Creations:
+   1. Custom Bridal & Occasion Creations:
+      - Custom Wedding Gowns
+      - Custom Wedding Blouses with detailed hand work (embroidery/beadwork/aari)
+      - Custom Lehengas
+      - Custom Churidhars
+   2. Kids & Milestone Wear:
+      - Custom Baptism Dresses
+      - Custom Kids Frocks
+   3. Saree Handwork & Retail Sales:
+      - Custom Saree Hand Work (embroidery, cutwork & delicate hand detailing)
+      - Saree and Churidhar Sales (curated ready-to-buy sarees & churidhars)
+   4. Nail Art & Fashion Design Tailoring:
+      - Nail Art services
+      - Custom clothing design, accurate measurements, neat tailoring & timely delivery
    ===================================================================== */
 const OWNER_NAME = process.env.OWNER_NAME || 'Liz Joseph';
-const SHOP_WORD = 'fashion design boutique and custom bridal studio';
-const PRODUCT_WORD = 'a custom bridal gown, party wear outfit, Baptism or Holy Communion dress, newborn Onam outfit, kids’ wear or bridal nail art';
+const SHOP_WORD = 'fashion designer boutique and custom tailoring studio';
+const PRODUCT_WORD = 'a custom wedding gown, handwork wedding blouse, lehenga, churidhar, Baptism dress, kids frock, saree handwork, saree & churidhar shopping or nail art';
 
-// Couture, Milestone & Boutique Category groups (MODEL_SERIES):
+// Verified Creation & Service Category groups (MODEL_SERIES):
 const MODEL_SERIES = [
-  { n: 'bridal|wedding gown|white gown|lace gown|bride|veil',                   w: 10, variants: [['Custom Bridal Wedding Gown', 5], ['Lace Bridal Dress', 4]] },
-  { n: 'party wear|occasion wear|engagement|reception|custom gown',             w: 9,  variants: [['Custom Party Wear Gown', 5], ['Occasion Wear Outfit', 4]] },
-  { n: 'baptism|christening|holy communion|communion|milestone',                w: 10, variants: [['Custom Baptism Dress', 5], ['Holy Communion Dress', 5]] },
-  { n: 'newborn|onam|kids wear|kids frock|baby dress|kasavu',                   w: 9,  variants: [['Newborn Onam Collection', 5], ['Custom Kids’ Party Frock', 4]] },
-  { n: 'nail art|bridal nail|nails|manicure',                                   w: 7,  variants: [['Bridal Nail Art', 4], ['Wedding Nail Styling', 2]] },
+  { n: 'wedding gown|bridal gown|white gown|lace gown',                        w: 10, variants: [['Custom Wedding Gown', 5], ['Lace Bridal Wedding Gown', 4]] },
+  { n: 'wedding blouse|hand work blouse|bridal blouse|aari|embroidery blouse', w: 10, variants: [['Wedding Blouse with Hand Work', 5], ['Custom Bridal Handwork Blouse', 4]] },
+  { n: 'lehenga|lehanga|churidhar|churidar|custom tailoring',                  w: 10, variants: [['Custom Designer Lehenga', 5], ['Custom-Stitched Churidhar', 5]] },
+  { n: 'baptism|baptisum|kids frock|kids frocks|frock',                        w: 9,  variants: [['Custom Baptism Dress', 5], ['Custom Kids Frock', 5]] },
+  { n: 'saree hand work|saree handwork|saree sales|churidhar sales',           w: 9,  variants: [['Saree Hand Work', 5], ['Saree & Churidhar Collection', 4]] },
+  { n: 'nail art|bridal nail|nails',                                           w: 7,  variants: [['Custom Nail Art', 4], ['Bridal Nail Art', 3]] },
 ];
 
 // Dedicated Local SEO Keywords covering Sultan Bathery, Wayanad, Cheeral & Kerala
 const SEO_KEYWORDS = [
-  'best bridal boutique in Sultan Bathery',
+  'best fashion designer in Sultan Bathery',
   'Liz Fairy Moon Boutique Sultan Bathery',
-  'fashion designer in Sultan Bathery Wayanad',
-  'custom bridal gowns in Wayanad Kerala',
-  'Baptism dresses in Sultan Bathery Wayanad',
-  'Holy Communion dresses in Wayanad Kerala',
-  'newborn Onam collection in Sultan Bathery',
-  'custom kids wear boutique in Wayanad',
-  'wedding gown designer in Sultan Bathery Kerala',
-  'party wear boutique in Cheeral Sultan Bathery',
-  'bridal nail art in Sultan Bathery Wayanad',
-  'best custom stitching boutique in Wayanad',
-  'trusted bridal designer in Sultan Bathery since 2010',
-  'Christian bridal gown boutique in Wayanad',
-  'custom occasion wear in Sultan Bathery 673592',
-  'best kids milestone dresses in Wayanad Kerala',
-  'top rated fashion boutique in Sultan Bathery',
-  'handmade bridal dresses in Wayanad Kerala',
+  'custom wedding gowns in Wayanad Kerala',
+  'wedding blouse with hand work in Sultan Bathery',
+  'custom lehenga designer in Wayanad Kerala',
+  'best churidhar stitching and tailoring in Sultan Bathery',
+  'Baptism dress designer in Sultan Bathery Wayanad',
+  'custom kids frocks boutique in Wayanad',
+  'saree hand work boutique in Sultan Bathery Kerala',
+  'saree and churidhar shop in Cheeral Sultan Bathery',
+  'nail art studio in Sultan Bathery Wayanad',
+  'custom clothing design and tailoring in Wayanad',
+  'trusted fashion boutique in Sultan Bathery since 2010',
+  'bridal handwork blouse stitching in Wayanad',
+  'custom designer boutique in Sultan Bathery 673592',
+  'top rated tailoring boutique in Sultan Bathery',
+  'handmade wedding gowns and lehengas in Wayanad',
+  'best ladies fashion designer in Sultan Bathery Wayanad',
 ];
 
 const KEYWORD_PLACEMENTS = [
@@ -77,267 +81,350 @@ const KEYWORD_PLACEMENTS = [
   'wherever it blends most naturally into a sentence',
 ];
 
-// Topics: id, prompt text, aur check regex — covering 100% of Bridal, Kids' Milestone & Nail Art Boutique
+// Topics: id, prompt text, aur check regex — 100% matched to verified services
 const TOPICS = {
   location: {
     id: 'location',
-    text: 'the welcoming Wayanad boutique location: nestled on Cheeral–Nambikkolly Short cut Road in Sultan Bathery, Wayanad, Kerala — a beloved local destination for custom bridal and occasion outfits',
-    must: /sultan bathery|bathery|wayanad|cheeral|nambikkolly|kerala|keralam|673592|location|boutique|studio/i,
+    text: 'the welcoming Wayanad boutique location: nestled on Cheeral–Nambikkolly Short cut Road in Sultan Bathery, Wayanad, Kerala — a trusted local destination for custom fashion design and tailoring',
+    must: /sultan bathery|bathery|wayanad|cheeral|nambikkolly|kerala|673592|location|boutique|studio/i,
   },
-  bridal_gowns: {
-    id: 'bridal_gowns',
-    text: 'custom bridal gowns and wedding dresses: dreamy white lace bridal gowns and wedding outfits crafted with delicate detailing, graceful fall and flattering silhouette',
-    must: /bridal|bride|wedding|gown|gowns|dress|dresses|lace|veil|silhouette|dreamy|graceful/i,
+  wedding_gown: {
+    id: 'wedding_gown',
+    text: 'custom wedding gowns: dreamy bespoke bridal wedding gowns crafted with delicate lace, graceful fall and flattering silhouette',
+    must: /wedding gown|bridal gown|gown|gowns|bridal|wedding dress|lace|silhouette/i,
   },
-  party_occasion_wear: {
-    id: 'party_occasion_wear',
-    text: 'custom party wear and occasion outfits: bespoke gowns, engagement and family celebration outfits designed to match the event theme and personal taste',
-    must: /party|occasion|engagement|reception|outfit|outfits|gown|dress|custom|celebration|event|design/i,
+  wedding_blouse: {
+    id: 'wedding_blouse',
+    text: 'custom wedding blouses with intricate hand work: neatly embroidered bridal blouses with fine beadwork, handwork detailing and spotless shoulder-and-sleeve fitting',
+    must: /blouse|blouses|hand work|handwork|embroidery|bead|aari|bridal blouse|wedding blouse|fitting/i,
   },
-  baptism_communion: {
-    id: 'baptism_communion',
-    text: 'Baptism and Holy Communion dresses: dainty, comfortable custom Baptism gowns and Holy Communion dresses made with soft inner linings so little ones stay happy through the ceremony',
-    must: /baptism|christening|holy communion|communion|ceremony|church|baby|child|kids|soft|dainty|dress|gown/i,
+  lehenga: {
+    id: 'lehenga',
+    text: 'custom-designed lehengas: rich, well-flared custom lehengas tailored cleanly to personal colour and design preferences for weddings and celebrations',
+    must: /lehenga|lehanga|lehengas|flare|skirt|custom|wedding|festive|tailor/i,
   },
-  newborn_onam_kids: {
-    id: 'newborn_onam_kids',
-    text: 'newborn Onam collections and kids’ wear: adorable custom newborn Onam outfits and kids’ festive dresses stitched neatly with skin-friendly fabrics',
-    must: /newborn|onam|kids|kid|baby|frock|frocks|children|child|festive|traditional|outfit|soft|cute|adorable/i,
+  churidhar: {
+    id: 'churidhar',
+    text: 'custom-stitched churidhars: comfortable, neatly tailored churidhars with clean neckline design, soft lining and accurate everyday or festive fit',
+    must: /churidhar|churidar|churidhars|suit|stitch|stitching|tailoring|fit|neckline/i,
   },
-  bridal_nail_art: {
-    id: 'bridal_nail_art',
-    text: 'bridal nail art: neat, elegant bridal nail art that complemented the wedding gown and bouquet beautifully for close-up photos',
-    must: /nail|nails|nail art|bridal nail|manicure|neat|elegant|bouquet|wedding|finish|photos/i,
+  baptism_dress: {
+    id: 'baptism_dress',
+    text: 'custom Baptism dresses: dainty, soft-lined Baptism dresses crafted gently so babies stay comfortable and look adorable through the church ceremony',
+    must: /baptism|baptisum|christening|baby|ceremony|church|soft|dainty|dress|gown/i,
   },
-  custom_fitting: {
-    id: 'custom_fitting',
-    text: 'reliable custom fitting: accurate measurements and a comfortable, flattering fit right on the first trial with minimal alterations needed',
-    must: /fit|fitting|measurement|measurements|tailor|tailoring|stitch|stitching|trial|alteration|comfortable|perfect/i,
+  kids_frocks: {
+    id: 'kids_frocks',
+    text: 'custom kids frocks: adorable, skin-friendly custom frocks for kids stitched with neat frills, soft inner linings and comfortable sizing',
+    must: /kids|kid|frock|frocks|child|children|girl|cute|soft|lining|dress/i,
   },
-  fabrics_workmanship: {
-    id: 'fabrics_workmanship',
-    text: 'quality fabrics and strong workmanship: rich lace, breathable linings, fine handwork and neat seams that look truly designer up close',
-    must: /fabric|fabrics|workmanship|lace|stitch|stitching|finishing|finish|handwork|detail|detailing|quality|neat/i,
+  saree_handwork: {
+    id: 'saree_handwork',
+    text: 'custom saree hand work: delicate hand embroidery, cutwork and neat border detailing done on sarees that elevates the entire bridal or festive look',
+    must: /saree|sarees|hand work|handwork|embroidery|border|detailing|workmanship|hand/i,
+  },
+  saree_churidhar_sales: {
+    id: 'saree_churidhar_sales',
+    text: 'saree and churidhar sales: tasteful ready-to-buy collection of sarees and churidhars in quality fabrics and fresh colours right inside the boutique',
+    must: /saree|sarees|churidhar|churidar|sales|collection|shop|shopping|bought|buy|fabric|colours|colors/i,
+  },
+  nail_art: {
+    id: 'nail_art',
+    text: 'neat, elegant nail art: clean, stylish nail art that pairs gracefully with bridal gowns, sarees or party outfits',
+    must: /nail|nails|nail art|manicure|neat|elegant|finish|design/i,
+  },
+  custom_tailoring: {
+    id: 'custom_tailoring',
+    text: 'custom clothing design and tailoring: accurate measurements, strong workmanship, neat seams, first-trial fit and timely delivery before the event date',
+    must: /design|tailor|tailoring|stitch|stitching|fit|fitting|measurement|workmanship|finishing|timely|on time/i,
   },
   designer_guidance: {
     id: 'designer_guidance',
-    text: 'warm personal design consultation: patient guidance from Liz Joseph and team on fabric selection, necklines, shades and styling ideas tailored to the occasion',
-    must: /liz|designer|staff|team|consult|guidance|guide|suggest|listen|polite|friendly|warm|helpful|patient/i,
-  },
-  timely_delivery: {
-    id: 'timely_delivery',
-    text: 'timely delivery before the event date: finished the custom outfit right on schedule ahead of the wedding or ceremony so there was zero last-minute stress',
-    must: /time|timely|on time|schedule|deliver|delivery|ready|event|wedding|stress|prompt|before/i,
-  },
-  legacy_2010: {
-    id: 'legacy_2010',
-    text: 'trusted boutique operating since 2010: over 15 years of fashion design experience in Sultan Bathery, Wayanad with consistent quality families rely on',
-    must: /2010|years|experience|experienced|legacy|trust|trusted|reputation|wayanad|bathery|consistent/i,
+    text: 'warm personal guidance from Liz Joseph and team: patient help choosing fabrics, handwork patterns, necklines and shades without rushing',
+    must: /liz|designer|staff|team|consult|guidance|guide|suggest|listen|polite|friendly|warm|patient/i,
   },
   repeat: {
     id: 'repeat',
-    text: 'repeat family boutique: first ordered a bridal or party outfit here and came back for Baptism, Holy Communion or Onam kids’ dresses because their fit and finish never disappoint',
-    must: /again|regular|always|family|repeat|recommend|earlier|came back|favourite|favorite|trust/i,
+    text: 'trusted repeat boutique since 2010: families in Sultan Bathery and Wayanad keep coming back for wedding outfits, handwork blouses, churidhars and kids frocks',
+    must: /again|regular|always|family|repeat|recommend|2010|years|trust|trusted/i,
   },
 };
 
-// Frontend liz-fairy-moon-boutique/app/page.js ke exact chip labels (bilkul same rahenge)
+// Frontend liz-fairy-moon-boutique/app/page.js ke exact short chip labels (strict isolation + 100% actual work covered)
 const CHIPS = {
-  'Bridal Gowns & Dresses': {
-    id: 'chip_bridal',
-    text: 'custom bridal gowns and wedding dresses crafted with delicate lace and graceful finish',
-    must: /bridal|bride|wedding gown|wedding dress|white gown|lace gown|veil/i,
-    forbid: /baptism|christening|communion|newborn|onam|kids|frock|nail art|bridal nail/i,
-    strictRule: 'Focus strictly on custom bridal gowns / wedding dresses. Do NOT mention baptism dresses, Holy Communion, newborn Onam, kids wear, or nail art.',
+  'Wedding Gown': {
+    id: 'chip_wedding_gown',
+    text: 'custom-designed wedding gowns crafted with delicate lace and graceful bridal fit',
+    must: /wedding gown|bridal gown|gown|gowns|bridal|lace/i,
+    forbid: /baptism|baptisum|kids frock|frock|nail art|churidhar|lehenga|lehanga|saree/i,
+    strictRule: 'Focus strictly on custom Wedding Gowns. Do NOT mention wedding blouses, lehengas, churidhars, Baptism dresses, kids frocks, sarees, or nail art.',
     personas: [
-      'a bride from Sultan Bathery / Wayanad who got her custom white lace bridal gown stitched here, glowing, heartfelt and appreciative tone',
-      'a Malayali bride visiting Wayanad for her wedding who ordered her custom bridal dress ahead of the ceremony, relieved by the exact fit and delicate lace',
+      'a bride from Sultan Bathery / Wayanad who got her custom white lace wedding gown created here, glowing and heartfelt tone',
+      'a bride visiting Wayanad for her wedding who ordered her custom wedding gown ahead of the ceremony, relieved by the exact first-trial fit',
     ],
     buyerLines: [
-      'You got your custom white lace bridal wedding gown stitched here.',
-      'You ordered a bespoke bridal gown and veil for your wedding.',
+      'You got your custom white lace wedding gown created here.',
+      'You ordered a bespoke bridal wedding gown for your big day.',
     ],
     openers: [
-      'start with getting your custom bridal gown designed at Liz Fairy Moon Boutique',
-      'start with how accurately the bridal gown fitting turned out on the first trial',
-      'start with the delicate lace workmanship and graceful fall of your wedding gown',
+      'start with getting your custom wedding gown created at Liz Fairy Moon Boutique',
+      'start with how accurately the wedding gown fitting turned out on the first trial',
     ],
     middleFlows: [
-      'mention how neatly the lace detailing, seams and inner lining were finished so the bridal gown felt both dreamy and comfortable',
-      'describe how attentively Liz and the team listened to your bridal vision and delivered the gown right before the wedding date',
+      'mention how neatly the lace detailing, seams and inner lining were finished so the wedding gown felt dreamy and comfortable all day',
     ],
     seoKeywords: [
-      'best bridal boutique in Sultan Bathery',
-      'custom bridal gowns in Wayanad Kerala',
-      'wedding gown designer in Sultan Bathery Kerala',
-      'Christian bridal gown boutique in Wayanad',
-      'handmade bridal dresses in Wayanad Kerala',
+      'custom wedding gowns in Wayanad Kerala',
+      'best fashion designer in Sultan Bathery',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+      'handmade wedding gowns and lehengas in Wayanad',
     ],
   },
-  'Custom Party Wear': {
-    id: 'chip_party',
-    text: 'bespoke party wear and special-occasion outfits tailored cleanly to personal style',
-    must: /party|occasion|engagement|reception|evening gown|party gown|custom gown|party dress/i,
-    forbid: /baptism|christening|communion|newborn|onam|baby|kids|frock|nail art|bridal nail/i,
-    strictRule: 'Focus strictly on custom party wear / occasion wear (engagement, reception, evening or family party outfits). Do NOT mention baptism dresses, Holy Communion, newborn Onam, baby/kids wear, or bridal nail art.',
+  'Wedding Blouse': {
+    id: 'chip_wedding_blouse',
+    text: 'custom wedding blouses with intricate hand work, fine embroidery and spotless bridal fitting',
+    must: /blouse|blouses|hand work|handwork|embroidery|bead|aari/i,
+    forbid: /baptism|baptisum|kids frock|frock|nail art|churidhar|wedding gown/i,
+    strictRule: 'Focus strictly on custom Wedding Blouses with hand work (embroidery/beadwork/aari and tailored fitting). Do NOT mention wedding gowns, churidhars, Baptism dresses, kids frocks, or nail art.',
     personas: [
-      'a woman attending a family celebration in Wayanad who ordered a custom party wear gown, crisp and impressed by the fabric quality and neat workmanship',
-      'a shopper from Sultan Bathery who got a custom occasion wear outfit stitched for an engagement or reception, warm and happy with the tailored fit',
+      'a bride from Wayanad who got her custom wedding blouse with intricate hand work stitched here, thrilled by the neat embroidery and exact shoulder fit',
+      'a family member from Sultan Bathery who ordered handwork bridal blouses here and loved the neat finishing and comfort',
     ],
     buyerLines: [
-      'You ordered a bespoke party wear gown for a family celebration.',
-      'You got a custom occasion wear outfit stitched for an engagement / reception.',
+      'You got your custom wedding blouse with intricate hand work designed and stitched here.',
+      'You ordered a handwork bridal blouse matched to your wedding saree.',
     ],
     openers: [
-      'start with ordering a custom party wear outfit at Liz Fairy Moon Boutique',
-      'start with how flattering the custom party wear fitting turned out on the first trial',
-      'start with the rich fabric and neat finishing on your custom occasion wear dress',
+      'start with getting your wedding blouse with hand work designed at Liz Fairy Moon Boutique',
+      'start with how neat the hand embroidery and exact fitting of your wedding blouse turned out',
     ],
     middleFlows: [
-      'mention how neatly the tailoring, seams and fabric fall were finished so the party wear outfit stood out effortlessly',
-      'describe how attentively Liz and the team guided on fabric, shade and neckline for your party wear outfit and delivered on time',
+      'highlight the delicate handwork detailing, clean neckline finish and comfortable zero-alteration fit of the wedding blouse',
     ],
     seoKeywords: [
-      'party wear boutique in Cheeral Sultan Bathery',
-      'custom occasion wear in Sultan Bathery 673592',
-      'fashion designer in Sultan Bathery Wayanad',
-      'best custom stitching boutique in Wayanad',
-      'top rated fashion boutique in Sultan Bathery',
-    ],
-  },
-  'Baptism & Holy Communion': {
-    id: 'chip_baptism_communion',
-    text: 'custom Baptism dresses and Holy Communion gowns made with soft, comfortable linings',
-    must: /baptism|christening|holy communion|communion/i,
-    forbid: /newborn onam|onam|nail art|bridal nail|party wear|bridal gown/i,
-    strictRule: 'Focus strictly on custom Baptism dresses or First Holy Communion dresses. Do NOT mention bridal gowns, party wear, Onam collections, or nail art.',
-    personas: [
-      'young parents from Wayanad who ordered a custom Baptism dress for their baby, delighted by the soft inner lining and delicate finish',
-      'a mother from Sultan Bathery who got her daughter’s First Holy Communion dress stitched here, grateful for the reliable fit and timely delivery',
-    ],
-    buyerLines: [
-      'You ordered a custom Baptism dress for your baby.',
-      'You got a First Holy Communion dress tailored for your child.',
-    ],
-    openers: [
-      'start with ordering a custom Baptism or Holy Communion dress here',
-      'start with how soft and comfortable the Baptism or Communion dress felt for your child',
-    ],
-    middleFlows: [
-      'highlight how soft and skin-friendly the inner lining felt on the Baptism or Holy Communion dress throughout the church ceremony',
-      'describe how neatly the lace detailing and measurements were handled and delivered well before the ceremony date',
-    ],
-    seoKeywords: [
-      'Baptism dresses in Sultan Bathery Wayanad',
-      'Holy Communion dresses in Wayanad Kerala',
-      'best kids milestone dresses in Wayanad Kerala',
+      'wedding blouse with hand work in Sultan Bathery',
+      'bridal handwork blouse stitching in Wayanad',
+      'best fashion designer in Sultan Bathery',
       'Liz Fairy Moon Boutique Sultan Bathery',
     ],
   },
-  'Newborn Onam & Kids Wear': {
-    id: 'chip_kids_onam',
-    text: 'adorable newborn Onam collections and custom kids’ wear stitched with skin-friendly fabrics',
-    must: /newborn|onam|kids|kid|baby|frock|children|child/i,
-    forbid: /baptism|christening|communion|nail art|bridal nail|bridal gown/i,
-    strictRule: 'Focus strictly on newborn Onam collections and custom kids wear. Do NOT mention bridal gowns, Baptism, Holy Communion, or bridal nail art.',
+  'Lehenga': {
+    id: 'chip_lehenga',
+    text: 'custom-designed lehengas tailored with graceful flare, rich fabrics and neat finishing',
+    must: /lehenga|lehanga|lehengas/i,
+    forbid: /baptism|baptisum|kids frock|frock|nail art|churidhar|wedding gown/i,
+    strictRule: 'Focus strictly on custom Lehengas (design, flare, fabric, fitting). Do NOT mention wedding gowns, churidhars, Baptism dresses, kids frocks, or nail art.',
     personas: [
-      'young parents from Wayanad who ordered a newborn Onam outfit for their baby, delighted by the soft skin-friendly fabric and cute finish',
-      'a parent from Sultan Bathery who got custom kids festive wear stitched here, happy with the neat tailoring and comfort',
+      'a woman in Wayanad who got a custom lehenga designed and tailored for a wedding function, impressed by the rich flare and exact waist fit',
+      'a shopper from Sultan Bathery who ordered a bespoke festive lehenga here, warm and appreciative tone',
     ],
     buyerLines: [
-      'You ordered a newborn Onam outfit for your baby.',
-      'You got custom kids’ festive wear stitched here.',
+      'You got a custom lehenga designed and stitched here for a wedding celebration.',
+      'You ordered a bespoke festive lehenga tailored to your exact measurements.',
     ],
     openers: [
-      'start with ordering a newborn Onam outfit or custom kids’ dress here',
-      'start with how soft and comfortable the baby / kids’ festive outfit felt',
+      'start with getting a custom lehenga designed at Liz Fairy Moon Boutique in Sultan Bathery',
+      'start with how gracefully the custom lehenga flared and fit right on the first trial',
     ],
     middleFlows: [
-      'highlight how soft and skin-friendly the fabric felt on your baby’s newborn Onam outfit or kids’ dress',
-      'mention the cute traditional finishing, accurate kids’ sizing and timely delivery before the festival',
+      'mention the rich fabric fall, neat waist-and-blouse tailoring and timely delivery of the custom lehenga before the function',
     ],
     seoKeywords: [
-      'newborn Onam collection in Sultan Bathery',
-      'custom kids wear boutique in Wayanad',
-      'best kids milestone dresses in Wayanad Kerala',
+      'custom lehenga designer in Wayanad Kerala',
+      'handmade wedding gowns and lehengas in Wayanad',
+      'best fashion designer in Sultan Bathery',
       'Liz Fairy Moon Boutique Sultan Bathery',
     ],
   },
-  'Bridal Nail Art': {
+  'Churidhar': {
+    id: 'chip_churidhar',
+    text: 'custom-stitched churidhars with neat tailoring, clean necklines and comfortable everyday or festive fit',
+    must: /churidhar|churidar|churidhars/i,
+    forbid: /baptism|baptisum|kids frock|frock|nail art|wedding gown|lehenga|lehanga/i,
+    strictRule: 'Focus strictly on custom-stitched Churidhars (tailoring, fit, neckline, comfort). Do NOT mention wedding gowns, lehengas, Baptism dresses, kids frocks, or nail art.',
+    personas: [
+      'a local client from Sultan Bathery who gets her custom churidhars stitched here regularly because the fit and neckline finishing are always spot on',
+      'a woman from Wayanad who ordered festive churidhars here and loved the soft lining and clean tailoring',
+    ],
+    buyerLines: [
+      'You got custom churidhars designed and stitched here.',
+      'You had festive churidhars tailored to your measurements at this boutique.',
+    ],
+    openers: [
+      'start with getting your churidhars custom-stitched at Liz Fairy Moon Boutique',
+      'start with how neat the tailoring and comfortable fitting of the churidhar turned out',
+    ],
+    middleFlows: [
+      'highlight the clean neckline detailing, breathable inner lining and accurate measurements that make their custom churidhars super comfortable',
+    ],
+    seoKeywords: [
+      'best churidhar stitching and tailoring in Sultan Bathery',
+      'custom clothing design and tailoring in Wayanad',
+      'top rated tailoring boutique in Sultan Bathery',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
+  },
+  'Baptism Dress': {
+    id: 'chip_baptism',
+    text: 'dainty custom Baptism dresses crafted with soft, baby-friendly linings and delicate lace',
+    must: /baptism|baptisum|christening/i,
+    forbid: /lehenga|lehanga|churidhar|nail art|wedding gown|wedding blouse|saree/i,
+    strictRule: 'Focus strictly on custom Baptism dresses. Do NOT mention wedding gowns, wedding blouses, lehengas, churidhars, sarees, or nail art.',
+    personas: [
+      'young parents from Wayanad who got a custom Baptism dress created for their baby, delighted by the soft inner lining and delicate finish',
+      'a family from Sultan Bathery ordering a custom Baptism dress ahead of the church ceremony, grateful for the comfort and timely delivery',
+    ],
+    buyerLines: [
+      'You got a custom Baptism dress created for your baby here.',
+      'You ordered a soft-lined Baptism dress for your little one’s church ceremony.',
+    ],
+    openers: [
+      'start with ordering a custom Baptism dress at Liz Fairy Moon Boutique in Sultan Bathery',
+      'start with how soft, dainty and comfortable the Baptism dress felt for your baby',
+    ],
+    middleFlows: [
+      'highlight how gentle and skin-friendly the inner lining felt so the baby stayed happy throughout the Baptism ceremony',
+    ],
+    seoKeywords: [
+      'Baptism dress designer in Sultan Bathery Wayanad',
+      'best fashion designer in Sultan Bathery',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
+  },
+  'Kids Frocks': {
+    id: 'chip_kids_frocks',
+    text: 'adorable custom kids frocks stitched with soft inner linings, neat frills and comfortable fit',
+    must: /kids|kid|frock|frocks|child|children/i,
+    forbid: /baptism|baptisum|nail art|wedding gown|wedding blouse|lehenga|lehanga|saree/i,
+    strictRule: 'Focus strictly on custom Kids Frocks. Do NOT mention Baptism dresses, wedding gowns, wedding blouses, lehengas, sarees, or nail art.',
+    personas: [
+      'a parent from Sultan Bathery who got custom kids frocks stitched for their daughter, happy with the cute design and soft skin-friendly lining',
+      'a family in Wayanad ordering custom party frocks for kids, pleased with the neat finishing and comfortable sizing',
+    ],
+    buyerLines: [
+      'You got a custom kids frock designed and stitched here.',
+      'You ordered adorable party frocks for kids at Liz Fairy Moon Boutique.',
+    ],
+    openers: [
+      'start with ordering custom kids frocks at Liz Fairy Moon Boutique in Wayanad',
+      'start with how cute, soft and comfortable the custom kids frock turned out',
+    ],
+    middleFlows: [
+      'mention the soft non-itchy inner lining, neat frills and accurate kids sizing that made the frock both pretty and easy to wear',
+    ],
+    seoKeywords: [
+      'custom kids frocks boutique in Wayanad',
+      'best fashion designer in Sultan Bathery',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
+  },
+  'Saree Handwork': {
+    id: 'chip_saree_handwork',
+    text: 'custom saree hand work with delicate embroidery, beadwork and fine border detailing',
+    must: /saree|sarees|hand work|handwork|embroidery/i,
+    forbid: /baptism|baptisum|kids frock|frock|nail art|wedding gown|lehenga|lehanga/i,
+    strictRule: 'Focus strictly on custom Saree Hand Work (embroidery, cutwork, border detailing on sarees). Do NOT mention wedding gowns, lehengas, Baptism dresses, kids frocks, or nail art.',
+    personas: [
+      'a bride or family shopper in Wayanad who got delicate hand work done on her saree here, amazed at the neat craftsmanship and rich look',
+      'a woman from Sultan Bathery who customized her festive saree with fine hand embroidery at Liz Fairy Moon Boutique',
+    ],
+    buyerLines: [
+      'You got custom hand work done on your festive saree here.',
+      'You brought your wedding saree here for delicate hand embroidery and border detailing.',
+    ],
+    openers: [
+      'start with getting custom saree hand work done at Liz Fairy Moon Boutique',
+      'start with how intricate and clean the hand work on your saree turned out',
+    ],
+    middleFlows: [
+      'highlight the neat hand embroidery, clean back-finish and thoughtful colour matching that gave the saree a true designer touch',
+    ],
+    seoKeywords: [
+      'saree hand work boutique in Sultan Bathery Kerala',
+      'best fashion designer in Sultan Bathery',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
+  },
+  'Saree & Churidhar Sales': {
+    id: 'chip_sales',
+    text: 'curated saree and churidhar sales with fresh shades, quality fabrics and tasteful festive picks',
+    must: /saree|sarees|churidhar|churidar|sales|collection|shop|bought|buy/i,
+    forbid: /baptism|baptisum|kids frock|frock|nail art|wedding gown|lehenga|lehanga/i,
+    strictRule: 'Focus strictly on Saree and Churidhar Sales (buying ready sarees or churidhar sets/materials from their boutique collection). Do NOT mention wedding gowns, lehengas, Baptism dresses, kids frocks, or nail art.',
+    personas: [
+      'a shopper in Sultan Bathery who visited for saree and churidhar shopping and loved the handpicked fabrics and fresh colour shades',
+      'a local woman from Wayanad buying festive sarees and churidhars at Liz Fairy Moon Boutique, warm and satisfied tone',
+    ],
+    buyerLines: [
+      'You shopped from their curated saree and churidhar collection here.',
+      'You bought a festive saree and churidhar set from their boutique in Sultan Bathery.',
+    ],
+    openers: [
+      'start with shopping from the saree and churidhar collection at Liz Fairy Moon Boutique',
+      'start with how handpicked and fresh the saree and churidhar fabrics felt in the boutique',
+    ],
+    middleFlows: [
+      'mention the nice variety of quality fabrics, tasteful colour combinations and helpful guidance while picking out sarees and churidhars',
+    ],
+    seoKeywords: [
+      'saree and churidhar shop in Cheeral Sultan Bathery',
+      'custom designer boutique in Sultan Bathery 673592',
+      'Liz Fairy Moon Boutique Sultan Bathery',
+    ],
+  },
+  'Nail Art': {
     id: 'chip_nail_art',
-    text: 'neat, elegant bridal nail art that pairs gracefully with wedding outfits',
-    must: /nail|nails|nail art|bridal nail/i,
-    forbid: /baptism|christening|communion|newborn|onam|kids|frock/i,
-    strictRule: 'Focus strictly on bridal nail art. Do NOT mention Baptism dresses, Holy Communion, newborn Onam, or kids wear.',
+    text: 'neat, stylish nail art that pairs gracefully with bridal and festive looks',
+    must: /nail|nails|nail art/i,
+    forbid: /baptism|baptisum|kids frock|frock|churidhar|lehenga|lehanga/i,
+    strictRule: 'Focus strictly on Nail Art. Do NOT mention Baptism dresses, kids frocks, churidhars, or lehengas.',
     personas: [
-      'a bride from Sultan Bathery / Wayanad who booked bridal nail art for her wedding day, happy with the neat, elegant finish',
+      'a bride or young woman from Sultan Bathery / Wayanad who got nail art done here and loved the neat, elegant finish',
     ],
     buyerLines: [
-      'You booked bridal nail art for your wedding day.',
+      'You got stylish nail art done at Liz Fairy Moon Boutique.',
     ],
     openers: [
-      'start with getting your bridal nail art done at Liz Fairy Moon Boutique',
-      'start with how neat and elegant the bridal nail art looked for your wedding',
+      'start with getting your nail art done at Liz Fairy Moon Boutique in Sultan Bathery',
+      'start with how neat, clean and elegant your nail art looked',
     ],
     middleFlows: [
-      'talk about how neatly the bridal nail art was finished and how gracefully it complemented the wedding look in close-up photos',
+      'talk about the tidy detailing, tasteful design and long-lasting finish of the nail art that looked lovely in photos',
     ],
     seoKeywords: [
-      'bridal nail art in Sultan Bathery Wayanad',
-      'best bridal boutique in Sultan Bathery',
+      'nail art studio in Sultan Bathery Wayanad',
       'Liz Fairy Moon Boutique Sultan Bathery',
+      'best fashion designer in Sultan Bathery',
     ],
   },
-  'Perfect Custom Fit': {
-    id: 'chip_fit',
-    text: 'reliable custom fitting and accurate tailoring on special-occasion dresses',
-    must: /fit|fitting|measurement|tailor|tailoring|stitch|stitching|comfortable|perfect/i,
-  },
-  'Quality Fabrics & Workmanship': {
-    id: 'chip_fabrics',
-    text: 'strong workmanship, delicate lace detailing and quality fabrics that stand out',
-    must: /fabric|fabrics|workmanship|lace|stitch|stitching|finishing|finish|handwork|quality|neat/i,
-  },
-  'Timely Delivery': {
-    id: 'chip_delivery',
-    text: 'on-time delivery well before the wedding or ceremony date with zero stress',
-    must: /time|timely|on time|schedule|deliver|delivery|ready|event|wedding|prompt/i,
-  },
-  'Trusted Since 2010': {
-    id: 'chip_legacy',
-    text: 'trusted fashion design boutique in Sultan Bathery operating since 2010',
-    must: /2010|years|experience|experienced|legacy|trust|trusted|reputation|wayanad|bathery/i,
-  },
-  'Sultan Bathery Wayanad': {
-    id: 'chip_location',
-    text: 'charming custom boutique on Cheeral-Nambikkolly Road in Sultan Bathery, Wayanad',
-    must: /sultan bathery|bathery|wayanad|cheeral|nambikkolly|kerala|keralam|location|boutique/i,
+  'Custom Tailoring': {
+    id: 'chip_tailoring',
+    text: 'custom clothing design, accurate measurements, neat tailoring and reliable on-time delivery',
+    must: /design|tailor|tailoring|stitch|stitching|fit|fitting|measurement|workmanship|timely|on time/i,
   },
 };
 
 const ALL_TOPICS = [
-  'location', 'bridal_gowns', 'party_occasion_wear', 'baptism_communion',
-  'newborn_onam_kids', 'bridal_nail_art', 'custom_fitting',
-  'fabrics_workmanship', 'designer_guidance', 'timely_delivery',
-  'legacy_2010', 'repeat',
+  'location', 'wedding_gown', 'wedding_blouse', 'lehenga', 'churidhar',
+  'baptism_dress', 'kids_frocks', 'saree_handwork', 'saree_churidhar_sales',
+  'nail_art', 'custom_tailoring', 'designer_guidance', 'repeat',
 ];
 
-// Neutral supporting topics safe to pair with ANY service chip (never introduces another dress category)
+// Neutral supporting topics safe to pair with ANY service chip (never introduces another garment category)
 const SUPPORTING_TOPICS = [
-  'location', 'custom_fitting', 'fabrics_workmanship',
-  'designer_guidance', 'timely_delivery', 'legacy_2010', 'repeat',
+  'location', 'custom_tailoring', 'designer_guidance', 'repeat',
 ];
 
 // Socio-Economic Class Matrix (Sultan Bathery / Wayanad / Kerala & NRI Malayali brides & families)
 const PERSONAS = [
-  { id: 'wayanad_bride', cls: 'upper', text: 'a bride from Sultan Bathery / Wayanad who got her custom white lace bridal gown stitched here, glowing, heartfelt and appreciative tone' },
-  { id: 'young_parents', cls: 'upper', text: 'young parents from Wayanad who ordered a custom Baptism dress or newborn Onam outfit for their baby, delighted by the soft fabrics and cute finish' },
-  { id: 'communion_mom', cls: 'middle', text: 'a mother from Sultan Bathery who got her daughter’s First Holy Communion dress stitched here, grateful for the reliable fit and timely delivery' },
+  { id: 'wayanad_bride', cls: 'upper', text: 'a bride from Sultan Bathery / Wayanad who got her custom wedding gown and handwork wedding blouse created here, glowing and heartfelt tone' },
+  { id: 'young_parents', cls: 'upper', text: 'young parents from Wayanad who ordered a custom Baptism dress or kids frock here, delighted by the soft linings and cute finish' },
+  { id: 'lehenga_saree_client', cls: 'middle', text: 'a woman from Sultan Bathery who got a custom lehenga and saree hand work done for a family wedding, warm and appreciative tone' },
   { id: 'local_bathery', cls: 'mass', text: 'a local customer from Sultan Bathery / Cheeral Wayanad, speaks plain and natural, short sentences, a little loose grammar is fine' },
-  { id: 'party_wear_client', cls: 'upper', text: 'a woman attending a family celebration in Wayanad who ordered a custom party wear gown, crisp and impressed by the fabric quality and neat workmanship' },
-  { id: 'nri_malayali', cls: 'upper', text: 'a Malayali visitor coming home to Wayanad for a wedding or church ceremony who ordered outfits ahead of the event date, relieved by the exact fit and zero stress' },
-  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense client, few words, says only what mattered about fitting, fabric and finishing' },
-  { id: 'repeat_family', cls: 'middle', text: 'a loyal customer who has been ordering custom dresses from Liz Fairy Moon Boutique for years, warm and trusting tone' },
+  { id: 'churidhar_shopper', cls: 'middle', text: 'a shopper from Wayanad who buys sarees and churidhars here and gets custom churidhars tailored for the perfect fit, genuine and clear tone' },
+  { id: 'nri_malayali', cls: 'upper', text: 'a Malayali visitor coming home to Wayanad for a wedding or Baptism who ordered custom outfits ahead of time, relieved by the exact fit and timely delivery' },
+  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense client, few words, says only what mattered about handwork, tailoring and fit' },
+  { id: 'repeat_family', cls: 'middle', text: 'a loyal customer who has been coming to Liz Fairy Moon Boutique since its early years for custom clothing design and tailoring, warm and trusting tone' },
 ];
 
 const WRITING_STYLES = [
@@ -348,59 +435,59 @@ const WRITING_STYLES = [
 ];
 
 const HINGLISH_LEVELS = [
-  'mostly Hindi words, only a few English words like boutique, bridal gown, custom fit, fabric, Baptism, Onam, stitching',
+  'mostly Hindi words, only a few English words like boutique, wedding gown, handwork blouse, lehenga, churidhar, Baptism dress, kids frock, saree, nail art, tailoring',
   'half Hindi, half English words',
   'Hindi grammar but many common English words mixed in',
 ];
 
 const OPENERS = [
-  'start with the occasion outfit you ordered (bridal gown, party wear, Baptism dress, Holy Communion gown, newborn Onam or kids’ wear)',
+  'start with the custom outfit or service you got (wedding gown, wedding blouse with hand work, lehenga, churidhar, Baptism dress, kids frock, saree handwork or nail art)',
   'start with visiting Liz Fairy Moon Boutique in Sultan Bathery, Wayanad',
-  'start with how accurately the custom fitting turned out on the very first trial',
-  'start with the strong workmanship, delicate lace and quality fabrics',
-  'start with how soft and comfortable the Baptism or newborn Onam dress felt on your baby',
+  'start with how accurately the custom tailoring and fitting turned out on the very first trial',
+  'start with the intricate hand work on your wedding blouse or saree',
+  'start with shopping from their handpicked saree and churidhar collection',
   'start in the middle of a thought, casually',
-  'start with getting your outfit delivered right on time ahead of the event date',
+  'start with how soft and comfortable the Baptism dress or kids frock felt',
   'start with your plain verdict in your own words',
 ];
 
 // Middle-Part Story Diversity: beech ka flow har review me alag rahe
 const MIDDLE_FLOWS = [
-  'mention how neatly the lace detailing, seams and inner lining were finished so the outfit felt both dreamy and comfortable',
-  'highlight how soft and skin-friendly the fabric felt on a Baptism dress, Holy Communion gown or newborn Onam kids’ outfit',
-  'describe how attentively Liz and the team listened to your design ideas and delivered the custom dress well before the event date',
-  'talk about the reliable measurements, clean tailoring and how bridal nail art complemented the final wedding look',
-  'focus on why families in Sultan Bathery and Wayanad have trusted this boutique since 2010 for special milestones',
+  'mention how neatly the lace detailing, hand work embroidery and inner lining were finished on the wedding gown, wedding blouse or saree',
+  'highlight the flattering flare and accurate custom tailoring on the lehenga or churidhar with zero last-minute alterations',
+  'describe how soft and baby-friendly the custom Baptism dress or kids frock felt during the ceremony',
+  'talk about the tasteful saree and churidhar sales collection along with neat nail art styling under one roof',
+  'focus on Liz Joseph’s patient design guidance and timely delivery before the event date in Sultan Bathery, Wayanad',
 ];
 
 const ENDINGS = [
   'end with a small heartfelt thanks to Liz and the boutique team',
   'end by saying you would recommend Liz Fairy Moon Boutique to brides and families in Wayanad',
-  'end by saying you will definitely come back for your next family occasion',
+  'end by saying you will definitely come back for your next custom outfit or saree shopping',
   'end with a short plain remark about receiving so many compliments on the outfit',
-  'end with one line about it being a dependable custom boutique in Sultan Bathery',
+  'end with one line about it being a dependable fashion designer and tailoring boutique in Sultan Bathery',
   'just stop naturally after your last point, no wrap-up line',
 ];
 
 const BUYER_LINES = [
-  'You got your custom white lace bridal wedding gown stitched here.',
-  'You ordered a custom Baptism dress and newborn Onam outfit for your baby.',
-  'You got a First Holy Communion dress tailored for your child.',
-  'You ordered a bespoke party wear gown for a family celebration.',
-  'You booked bridal nail art along with a custom wedding outfit.',
+  'You got your custom wedding gown and handwork wedding blouse created here.',
+  'You ordered a custom lehenga and saree hand work for a family wedding.',
+  'You got a custom Baptism dress and kids frocks stitched here.',
+  'You bought sarees and churidhars from their sales collection and got a churidhar custom tailored.',
+  'You booked nail art along with custom wedding tailoring here.',
 ];
 
 // 3 length-varied tone samples per language (short, medium, long feel ke liye)
 const EXAMPLES = {
   ENGLISH: [
-    'Loved the neat stitching and exact first-trial fit at Liz Fairy Moon Boutique.',
-    'Got my custom white bridal gown stitched at Liz Fairy Moon Boutique in Sultan Bathery, the lace workmanship was neat, the fit was spot on at the first trial and it was ready ahead of the wedding.',
-    'Visited Liz Fairy Moon Boutique on Cheeral Road in Sultan Bathery for my sister’s engagement party wear outfit and was genuinely impressed from the very first consultation. Liz patiently walked us through breathable fabrics, shade combinations and neckline ideas that suited the occasion without pushing anything expensive. The stitching and finishing looked truly designer up close, the fitting needed zero last-minute fixes at the trial, and the dress was delivered well before the event date.',
+    'Loved the neat hand work on my wedding blouse and exact first-trial fit at Liz Fairy Moon Boutique.',
+    'Got my custom wedding gown and saree hand work done at Liz Fairy Moon Boutique in Sultan Bathery, the embroidery was super clean, fitting was spot on and it was ready ahead of the wedding.',
+    'Visited Liz Fairy Moon Boutique on Cheeral Road in Sultan Bathery for my sister’s wedding lehenga, handwork wedding blouse and a few custom churidhars, and was genuinely impressed from the very first consultation. Liz patiently walked us through fabrics, handwork patterns and neckline ideas without pushing anything unnecessary. They also have a lovely saree and churidhar sales collection, and every custom piece fit neatly on the first trial and arrived well before the wedding date.',
   ],
   HINGLISH: [
-    'sultan bathery me custom fitting aur finishing dono ekdum neat mili.',
-    'sultan bathery wayanad me custom bridal gown aur party wear dress banwaya tha, fabric quality aur fitting dono bahut achhi aayi aur time par ready mil gaya.',
-    'cheeral road sultan bathery me Liz Fairy Moon Boutique se family function ke liye custom party wear outfit banwaya tha aur experience kaafi badhiya raha. Pehli mulaqat me hi unhone fabric aur design ke achhe options samjhaye aur measurement bilkul accurate liya. Stitching aur lace work ki safai dekh kar sabko bahut pasand aaya, trial par fitting bilkul perfect baithi aur event se pehle hi time par dress ready mil gayi.',
+    'sultan bathery me wedding blouse ka hand work aur fitting dono ekdum neat mili.',
+    'sultan bathery wayanad me custom lehenga aur churidhar banwaya tha, tailoring aur handwork dono bahut achhe aaye aur time par ready mil gaya.',
+    'cheeral road sultan bathery me Liz Fairy Moon Boutique se wedding gown, handwork wedding blouse aur kids frock banwaya tha aur experience kaafi badhiya raha. Pehli mulaqat me hi unhone fabric aur embroidery designs aaram se samjhaye aur measurement bilkul accurate liya. Saree hand work aur unke saree-churidhar sales collection dono bahut pasand aaye, trial par fitting perfect baithi aur function se pehle time par delivery mil gayi.',
   ],
 };
 
@@ -901,6 +988,7 @@ RULES:
 ${punctuationRule}
 - Never start with: ${BANNED_OPENINGS.join(', ')}.
 - Sound like a real human customer praising from the heart, not an ad. No hashtags, slogans, keyword stuffing, or heavy marketing words.
+- CATALOG ACCURACY: Only mention verified creations and services of Liz Fairy Moon Boutique (custom Wedding Gowns, Wedding Blouses with hand work, Lehengas, Churidhars, Baptism Dresses, Kids Frocks, Saree Hand Work, Saree & Churidhar Sales, Nail Art, and Custom Clothing Design & Tailoring). NEVER mention menswear, Holy Communion, or newborn Onam.
 - No fake facts: no other boutique names, no exact rupee dress prices or stitching charges, no fake discount percentages, and do not claim wheelchair accessibility.
 - Complete thought only. Output ONLY the review text.`;
 
